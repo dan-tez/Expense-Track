@@ -15,7 +15,7 @@
         android:layout_height="wrap_content"
         android:text="Add Expense"
         android:textColor="@color/finance_text"
-        android:textSize="30sp"
+        android:textSize="32sp"
         android:textStyle="bold"
         android:layout_marginBottom="24dp"
         android:gravity="center"
