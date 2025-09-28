@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Primary Finance Colors -->
+    <color name="finance_primary">#17CF54</color> <!-- main green -->
+    <color name="finance_primary_dark">#0B8F5A</color> <!-- deeper green -->
+    <color name="finance_secondary">#1E6FA3</color> <!-- blue for stability -->
+
+    <!-- Backgrounds -->
+    <color name="finance_background_light">#F6F8F6</color> <!-- light background -->
+    <color name="finance_background_dark">#112116</color> <!-- dark background -->
+    <color name="finance_card">#FFFFFF</color> <!-- card background -->
+    <color name="finance_card_dark">#1F2D25</color> <!-- dark card background -->
+
+    <!-- Text Colors -->
+    <color name="finance_text">#0B2540</color> <!-- dark text -->
+    <color name="finance_text_light">#E5E7EB</color> <!-- light text -->
+    <color name="finance_muted">#8A9BB0</color> <!-- muted gray text -->
+    <color name="finance_muted_dark">#9CA3AF</color> <!-- muted for dark mode -->
+
+    <!-- Status & Alerts -->
+    <color name="finance_success">#17CF54</color> <!-- green success -->
+    <color name="finance_warning">#E85D3C</color> <!-- red warning/expense -->
+    <color name="finance_accent">#F2C94C</color> <!-- yellow accent -->
+
+    <!-- Grays -->
+    <color name="finance_gray_light">#F3F4F6</color>
+    <color name="finance_gray_dark">#374151</color>
+
+    <!-- Transparent overlays -->
+    <color name="finance_overlay_light">#1A17CF54</color> <!-- greenish transparent -->
+    <color name="finance_overlay_dark">#33112116</color> <!-- dark transparent -->
+
+    <color name="black">#000</color>
+
+</resources>
+
