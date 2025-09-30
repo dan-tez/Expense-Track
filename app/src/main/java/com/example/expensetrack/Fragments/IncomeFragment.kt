@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.expensetrack.DataClass.IncomeItem
+import com.example.expensetrack.R
 import com.example.expensetrack.databinding.FragmentIncomesBinding
 import java.text.SimpleDateFormat
 import java.util.*
@@ -59,6 +60,14 @@ class IncomeFragment : Fragment() {
                 }
             filterSheet.show(parentFragmentManager, "IncomeFilterBottomSheet")
         }
+
+        binding.btnAddIncome.setOnClickListener {
+            parentFragmentManager.beginTransaction()
+                .replace(R.id.fragment_container, AddIncomeFragment())
+                .addToBackStack(null)
+                .commit()
+        }
+
     }
 
     private fun applyFilters(
