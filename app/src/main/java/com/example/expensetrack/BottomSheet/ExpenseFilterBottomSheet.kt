@@ -16,16 +16,9 @@ class ExpenseFilterBottomSheet : BottomSheetDialogFragment() {
     private var _binding: FragmentExpensesFilterBinding? = null
     private val binding get() = _binding!!
 
-    private var onFilterApplied: ((String?, String?, String?, String?) -> Unit)? = null
-
-
-    fun setOnFilterAppliedListener(listener: (String?, String?, String?, String?) -> Unit) {
-        onFilterApplied = listener
-    }
-
     private val dateFormatter = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
 
-    // 👇 Callback interface
+    // 👇 Callback interface for filter results
     interface OnFilterAppliedListener {
         fun onFilterApplied(
             budget: String?,
@@ -69,8 +62,12 @@ class ExpenseFilterBottomSheet : BottomSheetDialogFragment() {
     }
 
     private fun setupDatePickers() {
-        binding.etFromDateFilter.setOnClickListener { showDatePicker { date -> binding.etFromDateFilter.setText(date) } }
-        binding.etToDateFilter.setOnClickListener { showDatePicker { date -> binding.etToDateFilter.setText(date) } }
+        binding.etFromDateFilter.setOnClickListener {
+            showDatePicker { date -> binding.etFromDateFilter.setText(date) }
+        }
+        binding.etToDateFilter.setOnClickListener {
+            showDatePicker { date -> binding.etToDateFilter.setText(date) }
+        }
     }
 
     private fun showDatePicker(onDatePicked: (String) -> Unit) {
@@ -106,7 +103,7 @@ class ExpenseFilterBottomSheet : BottomSheetDialogFragment() {
             val minAmount = binding.etMinAmountFilter.text?.toString()
             val maxAmount = binding.etMaxAmountFilter.text?.toString()
 
-            // ✅ Send filters back
+            // ✅ Send filters back to fragment
             filterListener?.onFilterApplied(
                 selectedBudget,
                 selectedCategory,

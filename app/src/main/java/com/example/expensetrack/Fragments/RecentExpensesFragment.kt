@@ -100,8 +100,17 @@ class RecentExpensesFragment : Fragment() {
         // Open filter bottom sheet
         binding.btnFilter.setOnClickListener {
             val bottomSheet = ExpenseFilterBottomSheet()
-            bottomSheet.setOnFilterAppliedListener { budget, category, date, amount ->
-                applyFilters(budget, category, date, amount)
+            bottomSheet.filterListener = object : ExpenseFilterBottomSheet.OnFilterAppliedListener {
+                override fun onFilterApplied(
+                    budget: String?,
+                    category: String?,
+                    fromDate: String?,
+                    toDate: String?,
+                    minAmount: String?,
+                    maxAmount: String?
+                ) {
+                    applyFilters(budget, category, fromDate, toDate, minAmount, maxAmount)
+                }
             }
             bottomSheet.show(parentFragmentManager, "ExpenseFilterBottomSheet")
         }
@@ -110,8 +119,10 @@ class RecentExpensesFragment : Fragment() {
     private fun applyFilters(
         budget: String?,
         category: String?,
-        date: String?,
-        amount: String?
+        fromDate: String?,
+        toDate: String?,
+        minAmount: String?,
+        maxAmount: String?
     ) {
         filteredTransactions = allTransactions.filter { item ->
             val matchesBudget = budget.isNullOrEmpty() ||
@@ -120,15 +131,13 @@ class RecentExpensesFragment : Fragment() {
             val matchesCategory = category.isNullOrEmpty() ||
                     item.category.equals(category, ignoreCase = true)
 
-            val matchesDate = date.isNullOrEmpty() ||
-                    item.date.contains(date) // simple contains check, can extend later
+            val matchesFromDate = fromDate.isNullOrEmpty() || item.date >= fromDate
+            val matchesToDate = toDate.isNullOrEmpty() || item.date <= toDate
 
-            val matchesAmount = amount.isNullOrEmpty() || run {
-                val target = amount.toDoubleOrNull()
-                target != null && item.amount == target
-            }
+            val matchesMinAmount = minAmount.isNullOrEmpty() || item.amount >= (minAmount.toDoubleOrNull() ?: Double.MIN_VALUE)
+            val matchesMaxAmount = maxAmount.isNullOrEmpty() || item.amount <= (maxAmount.toDoubleOrNull() ?: Double.MAX_VALUE)
 
-            matchesBudget && matchesCategory && matchesDate && matchesAmount
+            matchesBudget && matchesCategory && matchesFromDate && matchesToDate && matchesMinAmount && matchesMaxAmount
         }
 
         adapter.updateData(filteredTransactions)
