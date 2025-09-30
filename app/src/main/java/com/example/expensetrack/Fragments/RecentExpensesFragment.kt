@@ -13,6 +13,7 @@ import com.example.expensetrack.DataClass.TransactionItem
 import com.example.expensetrack.R
 import com.example.expensetrack.databinding.FragmentRececentExpensesBinding
 import com.example.expensetrack.ui.expense.AddExpenseFragment
+import com.example.yourapp.ui.expenses.ExpenseFilterBottomSheet
 
 class RecentExpensesFragment : Fragment() {
 
@@ -22,12 +23,34 @@ class RecentExpensesFragment : Fragment() {
     private lateinit var adapter: RecentExpensesAdapter
 
     private val allTransactions = listOf(
-        TransactionItem("Fresh Foods Market", "Groceries", "-$45.20", true, R.drawable.ic_shopping_cart),
-        TransactionItem("Uber Ride", "Transport", "-$12.50", true, R.drawable.ic_shopping_cart),
-        TransactionItem("Salary", "Income", "+$2,500", false, R.drawable.ic_shopping_cart),
-        TransactionItem("Netflix", "Entertainment", "-$15.99", true, R.drawable.ic_shopping_cart),
-        TransactionItem("Electricity Bill", "Utilities", "-$120.00", true, R.drawable.ic_shopping_cart)
+        TransactionItem(
+            name = "Fresh Foods Market",
+            category = "Groceries",
+            amount = -45.20,
+            date = "2025-09-28",
+            notes = "Weekly vegetable shopping",
+            budget = "Household Budget"
+        ),
+        TransactionItem(
+            name = "Uber Ride",
+            category = "Transport",
+            amount = -12.50,
+            date = "2025-09-27",
+            notes = "Ride to airport",
+            budget = "Travel Budget"
+        ),
+        TransactionItem(
+            name = "Salary",
+            category = "Income",
+            amount = 2500.00,
+            date = "2025-09-25",
+            notes = "September salary",
+            budget = null
+        )
     )
+
+    // Track filtered list
+    private var filteredTransactions: List<TransactionItem> = allTransactions
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -37,18 +60,7 @@ class RecentExpensesFragment : Fragment() {
 
         setupRecyclerView()
         setupSearch()
-
-        binding.textAddExpense.setOnClickListener {
-            // Handle add expense click
-            Toast.makeText(requireContext(), "Add Expense clicked!", Toast.LENGTH_SHORT).show()
-
-            // Example: navigate to AddExpenseFragment
-             parentFragmentManager.beginTransaction()
-                 .replace(R.id.fragment_container, AddExpenseFragment())
-               .addToBackStack(null)
-                .commit()
-        }
-
+        setupClickListeners()
 
         return binding.root
     }
@@ -63,15 +75,65 @@ class RecentExpensesFragment : Fragment() {
         binding.inputSearch.addTextChangedListener(object : TextWatcher {
             override fun afterTextChanged(s: Editable?) {
                 val query = s.toString().lowercase()
-                val filtered = allTransactions.filter {
-                    it.title.lowercase().contains(query) || it.subtitle.lowercase().contains(query)
+                val searched = filteredTransactions.filter {
+                    it.name.lowercase().contains(query) ||
+                            it.category.lowercase().contains(query) ||
+                            (it.budget?.lowercase()?.contains(query) == true)
                 }
-                adapter.updateData(filtered)
+                adapter.updateData(searched)
             }
 
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
         })
+    }
+
+    private fun setupClickListeners() {
+        // Navigate to Add Expense
+        binding.btnAddExpense.setOnClickListener {
+            parentFragmentManager.beginTransaction()
+                .replace(R.id.fragment_container, AddExpenseFragment())
+                .addToBackStack(null)
+                .commit()
+        }
+
+        // Open filter bottom sheet
+        binding.btnFilter.setOnClickListener {
+            val bottomSheet = ExpenseFilterBottomSheet()
+            bottomSheet.setOnFilterAppliedListener { budget, category, date, amount ->
+                applyFilters(budget, category, date, amount)
+            }
+            bottomSheet.show(parentFragmentManager, "ExpenseFilterBottomSheet")
+        }
+    }
+
+    private fun applyFilters(
+        budget: String?,
+        category: String?,
+        date: String?,
+        amount: String?
+    ) {
+        filteredTransactions = allTransactions.filter { item ->
+            val matchesBudget = budget.isNullOrEmpty() ||
+                    (item.budget?.equals(budget, ignoreCase = true) == true)
+
+            val matchesCategory = category.isNullOrEmpty() ||
+                    item.category.equals(category, ignoreCase = true)
+
+            val matchesDate = date.isNullOrEmpty() ||
+                    item.date.contains(date) // simple contains check, can extend later
+
+            val matchesAmount = amount.isNullOrEmpty() || run {
+                val target = amount.toDoubleOrNull()
+                target != null && item.amount == target
+            }
+
+            matchesBudget && matchesCategory && matchesDate && matchesAmount
+        }
+
+        adapter.updateData(filteredTransactions)
+
+        Toast.makeText(requireContext(), "Filters applied", Toast.LENGTH_SHORT).show()
     }
 
     override fun onDestroyView() {
