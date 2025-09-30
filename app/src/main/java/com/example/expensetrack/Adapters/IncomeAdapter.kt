@@ -33,9 +33,8 @@ class IncomeAdapter(private var incomes: List<IncomeItem>) :
 
     override fun getItemCount(): Int = incomes.size
 
-    // Optional: Update list dynamically
-    fun updateData(newIncomes: List<IncomeItem>) {
-        incomes = newIncomes
+    fun updateList(newList: List<IncomeItem>) {
+        incomes = newList
         notifyDataSetChanged()
     }
 }

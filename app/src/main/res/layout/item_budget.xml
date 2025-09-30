@@ -35,6 +35,16 @@
                     android:textColor="@color/finance_gray_dark" />
 
                 <TextView
+                    android:id="@+id/textDateRange"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Jan 01 - Jan 31"
+                    android:textSize="12sp"
+                    android:textColor="@color/finance_muted"
+                    android:layout_marginTop="2dp"/>
+
+
+                <TextView
                     android:id="@+id/textAmount"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
