@@ -1,7 +1,6 @@
 package com.example.expensetrack.Activities
 
 import android.os.Bundle
-import android.text.TextUtils.replace
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
@@ -44,22 +43,19 @@ class MainActivity : AppCompatActivity() {
             supportFragmentManager.commit {
                 replace(binding.fragmentContainer.id, DashboardFragment())
             }
-            binding.bottomNavigationView.selectedItemId = R.id.nav_dashboard
+            // Clear bottom navigation selection so dashboard FAB is not highlighted
+            binding.bottomNavigationView.menu.setGroupCheckable(0, false, true)
         }
 
         // Bottom navigation listener
         binding.bottomNavigationView.setOnItemSelectedListener { item ->
+            // Make menu checkable so selected item is highlighted
+            binding.bottomNavigationView.menu.setGroupCheckable(0, true, true)
+
             when (item.itemId) {
                 R.id.nav_expenses -> {
                     supportFragmentManager.commit {
                         replace(binding.fragmentContainer.id, RecentExpensesFragment())
-                        // addToBackStack(null) // optional
-                    }
-                    true
-                }
-                R.id.nav_dashboard -> {
-                    supportFragmentManager.commit {
-                        replace(binding.fragmentContainer.id, DashboardFragment())
                     }
                     true
                 }
@@ -83,6 +79,15 @@ class MainActivity : AppCompatActivity() {
                 }
                 else -> false
             }
+        }
+
+        // Floating Action Button (Dashboard) listener
+        binding.fabCenter.setOnClickListener {
+            supportFragmentManager.commit {
+                replace(binding.fragmentContainer.id, DashboardFragment())
+            }
+            // Clear bottom nav selection
+            binding.bottomNavigationView.menu.setGroupCheckable(0, false, true)
         }
     }
 }
