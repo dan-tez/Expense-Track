@@ -1,4 +1,3 @@
-<?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -34,49 +33,53 @@
 
         </LinearLayout>
 
-        <!-- Search + Filter -->
-        <LinearLayout
+        <!-- Search + Filter Card -->
+        <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:padding="8dp"
-            android:background="@color/finance_card"
-            android:gravity="center_vertical"
-            android:elevation="4dp">
+            android:layout_marginTop="8dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="0dp"
+            app:cardBackgroundColor="@color/finance_background_light">
 
-            <!-- Search box -->
-            <androidx.cardview.widget.CardView
-                android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_weight="1"
-                app:cardCornerRadius="24dp"
-                app:cardElevation="2dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="8dp">
 
+                <!-- Search Icon -->
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_search"
+                    app:tint="@color/finance_muted" />
+
+                <!-- Search Input -->
                 <EditText
                     android:id="@+id/etSearchBudget"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:hint="Search budgets"
-                    android:paddingHorizontal="16dp"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
                     android:background="@android:color/transparent"
-                    android:drawableEnd="@drawable/ic_search"
-                    android:drawablePadding="8dp"
+                    android:hint="Search budgets"
+                    android:inputType="text"
                     android:textColor="@color/finance_text"
-                    android:textColorHint="@color/finance_text_light"/>
-            </androidx.cardview.widget.CardView>
+                    android:textColorHint="@color/finance_muted" />
 
-            <!-- Filter button -->
-            <ImageView
-                android:id="@+id/btnFilterBudget"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:layout_marginStart="8dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:padding="8dp"
-                android:src="@drawable/ic_filter"
-                android:contentDescription="Filter"
-                app:tint="@color/finance_primary"/>
-        </LinearLayout>
+                <!-- Filter Icon -->
+                <ImageView
+                    android:id="@+id/btnFilterBudget"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_filter"
+                    android:contentDescription="Filter"
+                    android:layout_marginStart="8dp"
+                    app:tint="@color/finance_muted" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
 
         <!-- RecyclerView -->
         <androidx.recyclerview.widget.RecyclerView
