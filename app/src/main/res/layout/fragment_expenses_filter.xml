@@ -5,7 +5,7 @@
     android:id="@+id/expense_filter_root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/finance_background_light"
+    android:background="@color/finance_background"
     tools:context=".ui.expenses.ExpenseFilterBottomSheet">
 
     <!-- Center content -->
@@ -31,7 +31,7 @@
             app:cardCornerRadius="12dp"
             app:cardElevation="4dp"
             app:cardUseCompatPadding="true"
-            app:cardBackgroundColor="@android:color/white">
+            app:cardBackgroundColor="@color/finance_background">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -187,7 +187,7 @@
                         android:backgroundTint="@color/finance_muted"
                         android:text="Reset"
                         android:textAllCaps="false"
-                        android:textColor="@color/finance_background_light" />
+                        android:textColor="@color/finance_background" />
 
                     <Button
                         android:id="@+id/btnApplyFilters"
@@ -197,7 +197,7 @@
                         android:backgroundTint="@color/finance_primary"
                         android:text="Apply"
                         android:textAllCaps="false"
-                        android:textColor="@color/finance_background_light"
+                        android:textColor="@color/finance_background"
                         android:textStyle="bold" />
                 </LinearLayout>
 

@@ -5,7 +5,7 @@
     android:id="@+id/add_expense_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/finance_background_light">
+    android:background="@color/finance_background">
 
     <!-- Centered container -->
     <LinearLayout
@@ -61,8 +61,8 @@
                         android:hint="Select Budget"
                         android:inputType="none"
                         android:background="@drawable/rounded_edittext_background"
-                        android:textColor="@color/black"
-                        android:textColorHint="@color/black" />
+                        android:textColor="@color/finance_text"
+                        android:textColorHint="@color/finance_text" />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <!-- Select Category -->
@@ -80,8 +80,8 @@
                         android:hint="Select Category"
                         android:inputType="none"
                         android:background="@drawable/rounded_edittext_background"
-                        android:textColor="@color/black"
-                        android:textColorHint="@color/black" />
+                        android:textColor="@color/finance_text"
+                        android:textColorHint="@color/finance_text" />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <!-- Short Description -->
@@ -99,8 +99,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:hint="Short Description"
-                        android:textColor="@color/black"
-                        android:textColorHint="@color/black"
+                        android:textColor="@color/finance_text"
+                        android:textColorHint="@color/finance_text"
                         android:inputType="textCapSentences"/>
                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -119,8 +119,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:hint="Amount"
-                        android:textColor="@color/black"
-                        android:textColorHint="@color/black"
+                        android:textColor="@color/finance_text"
+                        android:textColorHint="@color/finance_text"
                         android:inputType="numberDecimal"/>
                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -139,8 +139,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:hint="Date"
-                        android:textColor="@color/black"
-                        android:textColorHint="@color/black"
+                        android:textColor="@color/finance_text"
+                        android:textColorHint="@color/finance_text"
                         android:focusable="false"
                         android:drawableEnd="@drawable/ic_calendar"
                         android:inputType="date"/>
@@ -162,8 +162,8 @@
                         android:layout_height="120dp"
                         android:gravity="top|start"
                         android:hint="Notes"
-                        android:textColor="@color/black"
-                        android:textColorHint="@color/black"
+                        android:textColor="@color/finance_text"
+                        android:textColorHint="@color/finance_text"
                         android:inputType="textMultiLine"/>
                 </com.google.android.material.textfield.TextInputLayout>
 

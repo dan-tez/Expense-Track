@@ -5,7 +5,7 @@
     android:id="@+id/transactions_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/finance_background_light">
+    android:background="@color/finance_background">
 
     <!-- Header -->
     <LinearLayout
@@ -46,7 +46,7 @@
             android:layout_marginTop="8dp"
             app:cardCornerRadius="12dp"
             app:cardElevation="0dp"
-            app:cardBackgroundColor="@color/finance_background_light">
+            app:cardBackgroundColor="@color/finance_background">
 
             <LinearLayout
                 android:layout_width="match_parent"
