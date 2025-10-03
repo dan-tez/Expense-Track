@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/finance_background_light">
+    android:background="@color/finance_background">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -34,7 +34,7 @@
             android:text="Jon Möller"
             android:textSize="20sp"
             android:textStyle="bold"
-            android:textColor="@color/black" />
+            android:textColor="@color/finance_text" />
 
         <!-- Location & Role -->
         <TextView
@@ -43,8 +43,8 @@
             android:layout_height="wrap_content"
             android:gravity="center"
             android:text="📍 Stockholm, Sweden"
-            android:textSize="13sp"
-            android:textColor="@color/finance_gray_dark" />
+            android:textColor="@color/finance_text"
+            android:textSize="13sp" />
 
         <TextView
             android:id="@+id/tvRole"
@@ -53,7 +53,7 @@
             android:gravity="center"
             android:text="Visual Designer"
             android:textSize="14sp"
-            android:textColor="@color/finance_gray_dark"
+            android:textColor="@color/finance_text"
             android:layout_marginBottom="20dp" />
 
         <!-- Settings Section -->
@@ -71,7 +71,7 @@
                 android:text="Settings"
                 android:textSize="16sp"
                 android:textStyle="bold"
-                android:textColor="@color/black"
+                android:textColor="@color/finance_text"
                 android:layout_marginBottom="12dp" />
 
             <!-- Dark Mode -->
@@ -86,7 +86,7 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:src="@drawable/ic_dark_mode"
-                    app:tint="@color/black"
+                    app:tint="@color/finance_text"
                     android:layout_marginEnd="12dp" />
 
                 <TextView
@@ -95,7 +95,7 @@
                     android:layout_weight="1"
                     android:text="Dark Mode"
                     android:textSize="15sp"
-                    android:textColor="@color/black" />
+                    android:textColor="@color/finance_text" />
 
                 <Switch
                     android:id="@+id/switchDarkMode"
@@ -124,13 +124,13 @@
                     android:layout_weight="1"
                     android:text="Privacy And Security"
                     android:textSize="15sp"
-                    android:textColor="@color/black" />
+                    android:textColor="@color/finance_text" />
 
                 <ImageView
                     android:layout_width="16dp"
                     android:layout_height="16dp"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="@color/black" />
+                    app:tint="@color/finance_success" />
             </LinearLayout>
 
             <!-- Account -->
@@ -154,13 +154,13 @@
                     android:layout_weight="1"
                     android:text="Account"
                     android:textSize="15sp"
-                    android:textColor="@color/black" />
+                    android:textColor="@color/finance_text" />
 
                 <ImageView
                     android:layout_width="16dp"
                     android:layout_height="16dp"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="@color/black" />
+                    app:tint="@color/finance_success" />
             </LinearLayout>
 
             <!-- Help -->
@@ -184,13 +184,13 @@
                     android:layout_weight="1"
                     android:text="Help"
                     android:textSize="15sp"
-                    android:textColor="@color/black" />
+                    android:textColor="@color/finance_text" />
 
                 <ImageView
                     android:layout_width="16dp"
                     android:layout_height="16dp"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="@color/black" />
+                    app:tint="@color/finance_success" />
             </LinearLayout>
 
             <!-- About -->
@@ -214,13 +214,13 @@
                     android:layout_weight="1"
                     android:text="About"
                     android:textSize="15sp"
-                    android:textColor="@color/black" />
+                    android:textColor="@color/finance_text" />
 
                 <ImageView
                     android:layout_width="16dp"
                     android:layout_height="16dp"
                     android:src="@drawable/ic_arrow_right"
-                    app:tint="@color/black" />
+                    app:tint="@color/finance_success" />
             </LinearLayout>
 
         </LinearLayout>
