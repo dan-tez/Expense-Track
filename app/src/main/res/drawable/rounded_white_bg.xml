@@ -3,7 +3,7 @@
     android:shape="rectangle">
 
     <!-- White background -->
-    <solid android:color="@android:color/white" />
+    <solid android:color="@color/finance_background" />
 
     <!-- Rounded corners -->
     <corners android:radius="16dp" />

@@ -4,7 +4,7 @@
     android:id="@+id/incomes_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/finance_background_light">
+    android:background="@color/finance_background">
 
     <!-- Header -->
     <LinearLayout
@@ -28,34 +28,23 @@
 
             <TextView
                 android:id="@+id/title_transactions"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
                 android:text="Incomes"
                 android:textSize="23sp"
                 android:textStyle="bold"
                 android:textColor="@color/finance_text"
                 android:gravity="start" />
-
-            <TextView
-                android:id="@+id/text_add_income"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Add Income"
-                android:textSize="23sp"
-                android:textStyle="bold"
-                android:textColor="@color/finance_primary"
-                android:padding="4dp" />
         </LinearLayout>
 
-        <!-- Search Box -->
+        <!-- Search Box with Filter -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             app:cardCornerRadius="12dp"
             app:cardElevation="0dp"
-            app:cardBackgroundColor="@color/finance_background_light">
+            app:cardBackgroundColor="@color/finance_background">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -64,12 +53,14 @@
                 android:gravity="center_vertical"
                 android:padding="8dp">
 
+                <!-- Search icon -->
                 <ImageView
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:src="@drawable/ic_search"
                     app:tint="@color/finance_muted" />
 
+                <!-- Search input -->
                 <EditText
                     android:id="@+id/input_search"
                     android:layout_width="0dp"
@@ -81,6 +72,15 @@
                     android:inputType="text"
                     android:textColor="@color/finance_text"
                     android:textColorHint="@color/finance_muted"/>
+
+                <!-- Filter icon -->
+                <ImageView
+                    android:id="@+id/btn_filter"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_filter"
+                    android:padding="4dp"
+                    app:tint="@color/finance_primary" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
     </LinearLayout>
@@ -96,4 +96,16 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- Floating "+" button -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/btn_add_income"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:src="@drawable/ic_add"
+        app:tint="@android:color/white"
+        app:backgroundTint="@color/finance_primary"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_margin="16dp"/>
 </androidx.constraintlayout.widget.ConstraintLayout>

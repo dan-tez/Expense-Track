@@ -8,6 +8,7 @@ import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import com.example.expensetrack.databinding.FragmentAddExpenseBinding
+import com.imnotndesh.deloitte_demo_app.screen_popups.SelectionBottomSheetFragment
 
 class AddExpenseFragment : Fragment() {
 
@@ -39,28 +40,29 @@ class AddExpenseFragment : Fragment() {
     }
 
     private fun setupDropdowns() {
-
-        val budgetDropdownAdapter = ArrayAdapter(
-            requireContext(),
-            android.R.layout.simple_dropdown_item_1line,
-            budget_dropdown_items
-        )
-        binding.budgetDropdown.setAdapter(budgetDropdownAdapter)
-        binding.budgetDropdown.setOnItemClickListener { _, _, position, _ ->
-
+        binding.budgetDropdown.setOnClickListener {
+            SelectionBottomSheetFragment().apply {
+                title = "Select Budget"
+                hint = "Search budgets"
+                items = listOf("Office Supplies", "Travel", "Food", "Miscellaneous")
+                onItemSelected = { selected ->
+                    binding.budgetDropdown.setText(selected)
+                }
+            }.show(childFragmentManager, "BudgetSheet")
         }
 
-        val categoryDropdownAdapter = ArrayAdapter(
-            requireContext(),
-            android.R.layout.simple_dropdown_item_1line,
-            category_dropdown_items
-        )
-        binding.categoryDropdown.setAdapter(categoryDropdownAdapter)
-        binding.categoryDropdown.setOnItemClickListener { _, _, position, _ ->
-
+        binding.categoryDropdown.setOnClickListener {
+            SelectionBottomSheetFragment().apply {
+                title = "Select Category"
+                hint = "Search categories"
+                items = listOf("Utilities", "Transport", "Entertainment", "Groceries")
+                onItemSelected = { selected ->
+                    binding.categoryDropdown.setText(selected)
+                }
+            }.show(childFragmentManager, "CategorySheet")
         }
-
     }
+
 
     override fun onDestroyView() {
         super.onDestroyView()

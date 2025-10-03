@@ -1,56 +1,108 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="@color/finance_background_light"
+    android:background="@color/finance_background"
     tools:context=".ui.budget.BudgetFragment">
 
-    <!-- Toolbar -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:background="@color/finance_card"
-        android:paddingHorizontal="16dp"
-        android:elevation="4dp">
+        android:layout_height="match_parent"
+        android:orientation="vertical">
 
-        <!-- Toolbar Title -->
-        <TextView
-            android:id="@+id/toolbar_title"
-            android:layout_width="0dp"
+        <!-- Toolbar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@color/finance_card"
+            android:paddingHorizontal="16dp"
+            android:elevation="0dp">
+
+            <!-- Toolbar Title -->
+            <TextView
+                android:id="@+id/toolbar_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Budget"
+                android:textColor="@color/finance_text"
+                android:textSize="23sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- Search + Filter Card -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="0dp"
+            app:cardBackgroundColor="@color/finance_background">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="8dp">
+
+                <!-- Search Icon -->
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_search"
+                    app:tint="@color/finance_muted" />
+
+                <!-- Search Input -->
+                <EditText
+                    android:id="@+id/etSearchBudget"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:background="@android:color/transparent"
+                    android:hint="Search budgets"
+                    android:inputType="text"
+                    android:textColor="@color/finance_text"
+                    android:textColorHint="@color/finance_muted" />
+
+                <!-- Filter Icon -->
+                <ImageView
+                    android:id="@+id/btnFilterBudget"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_filter"
+                    android:contentDescription="Filter"
+                    android:layout_marginStart="8dp"
+                    app:tint="@color/finance_muted" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- RecyclerView -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerViewBudgets"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
             android:layout_weight="1"
-            android:text="Budget"
-            android:textColor="@color/finance_text"
-            android:textSize="23sp"
-            android:textStyle="bold" />
-
-        <!-- Add Expense -->
-        <TextView
-            android:id="@+id/text_add_budget"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Add Budget"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:textColor="@color/finance_primary"
-            android:padding="5dp" />
+            android:padding="8dp"
+            android:clipToPadding="false"
+            tools:listitem="@layout/item_budget" />
 
     </LinearLayout>
 
-
-    <!-- RecyclerView -->
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerViewBudgets"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:padding="8dp"
-        android:clipToPadding="false"
-        tools:listitem="@layout/item_budget" />
-
-</LinearLayout>
+    <!-- Floating Add Button -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabAddBudget"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentBottom="true"
+        android:layout_margin="16dp"
+        android:contentDescription="Add Budget"
+        app:backgroundTint="@color/finance_primary"
+        app:tint="@android:color/white"
+        app:srcCompat="@drawable/ic_add"/>
+</RelativeLayout>

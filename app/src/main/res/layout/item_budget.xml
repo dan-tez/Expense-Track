@@ -5,7 +5,8 @@
     android:layout_height="wrap_content"
     android:layout_margin="8dp"
     app:cardCornerRadius="12dp"
-    app:cardElevation="4dp">
+    app:cardElevation="4dp"
+    app:cardBackgroundColor="@color/finance_card">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -32,7 +33,17 @@
                     android:layout_height="wrap_content"
                     android:text="Food And Drink"
                     android:textSize="14sp"
-                    android:textColor="@color/finance_gray_dark" />
+                    android:textColor="@color/finance_text" />
+
+                <TextView
+                    android:id="@+id/textDateRange"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Jan 01 - Jan 31"
+                    android:textSize="12sp"
+                    android:textColor="@color/finance_muted"
+                    android:layout_marginTop="2dp"/>
+
 
                 <TextView
                     android:id="@+id/textAmount"
@@ -51,7 +62,7 @@
                     android:text="50% left"
                     android:textSize="13sp"
                     android:layout_marginTop="2dp"
-                    android:textColor="@color/finance_gray_dark"/>
+                    android:textColor="@color/finance_text"/>
             </LinearLayout>
 
           <ImageView
@@ -73,6 +84,6 @@
             android:layout_marginTop="8dp"
             android:progress="50"
             android:progressTint="@color/finance_primary"
-            android:backgroundTint="@color/finance_gray_dark" />
+            android:backgroundTint="@color/finance_gray" />
     </LinearLayout>
 </androidx.cardview.widget.CardView>
