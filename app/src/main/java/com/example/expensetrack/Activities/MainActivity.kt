@@ -1,11 +1,13 @@
 package com.example.expensetrack.Activities
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.commit
+import com.example.expensetrack.LoginActivity
 import com.example.expensetrack.R
 import com.example.expensetrack.databinding.ActivityMainBinding
 import com.example.expensetrack.ui.budget.BudgetFragment
@@ -20,36 +22,39 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // Check if user is logged in
+        val prefs = getSharedPreferences("user_session", MODE_PRIVATE)
+        val isLoggedIn = prefs.getBoolean("is_logged_in", false)
+
+        if (!isLoggedIn) {
+            startActivity(Intent(this, LoginActivity::class.java))
+            finish()
+            return
+        }
+
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
         // Enable edge-to-edge UI
         WindowCompat.setDecorFitsSystemWindows(window, false)
-
-        // Apply system bar insets (status + navigation bar)
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            view.setPadding(
-                view.paddingLeft,
-                systemBars.top,
-                view.paddingRight,
-                systemBars.bottom
-            )
+            view.setPadding(view.paddingLeft, systemBars.top, view.paddingRight, systemBars.bottom)
             insets
         }
 
-        // Load default fragment (Dashboard) on first launch
+        // Load default fragment
         if (savedInstanceState == null) {
             supportFragmentManager.commit {
-                replace(binding.fragmentContainer.id, DashboardFragment())
+                replace(R.id.fragment_container, DashboardFragment())
             }
-            // Clear bottom navigation selection so dashboard FAB is not highlighted
+            // Clear selection (center FAB represents dashboard)
             binding.bottomNavigationView.menu.setGroupCheckable(0, false, true)
         }
 
         // Bottom navigation listener
         binding.bottomNavigationView.setOnItemSelectedListener { item ->
-            // Make menu checkable so selected item is highlighted
             binding.bottomNavigationView.menu.setGroupCheckable(0, true, true)
 
             when (item.itemId) {
@@ -59,34 +64,37 @@ class MainActivity : AppCompatActivity() {
                     }
                     true
                 }
+
                 R.id.nav_budget -> {
                     supportFragmentManager.commit {
                         replace(binding.fragmentContainer.id, BudgetFragment())
                     }
                     true
                 }
+
                 R.id.nav_income -> {
                     supportFragmentManager.commit {
                         replace(binding.fragmentContainer.id, IncomeFragment())
                     }
                     true
                 }
+
                 R.id.nav_profile -> {
                     supportFragmentManager.commit {
                         replace(binding.fragmentContainer.id, ProfileFragment())
                     }
                     true
                 }
+
                 else -> false
             }
         }
 
-        // Floating Action Button (Dashboard) listener
+        // Floating Action Button (Dashboard)
         binding.fabCenter.setOnClickListener {
             supportFragmentManager.commit {
                 replace(binding.fragmentContainer.id, DashboardFragment())
             }
-            // Clear bottom nav selection
             binding.bottomNavigationView.menu.setGroupCheckable(0, false, true)
         }
     }
