@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Primary Finance Colors -->
+    <color name="finance_primary">#0B8F5A</color> <!-- deeper green -->
+    <color name="finance_secondary">#3B82F6</color> <!-- softer blue for night -->
+
+    <!-- Backgrounds -->
+    <color name="finance_background">#0D1510</color> <!-- deep green-black background -->
+    <color name="finance_card">#1C2B22</color> <!-- rich dark card background -->
+
+    <!-- Text Colors -->
+    <color name="finance_text">#E5E7EB</color> <!-- near white for dark mode -->
+    <color name="finance_muted">#A1A9B5</color> <!-- slightly softer gray for night -->
+
+    <!-- Status & Alerts -->
+    <color name="finance_success">#22C55E</color> <!-- more vibrant green on dark -->
+    <color name="finance_warning">#F87171</color> <!-- softer but visible red -->
+    <color name="finance_accent">#FACC15</color> <!-- warm yellow accent -->
+
+    <!-- Grays -->
+    <color name="finance_gray">#4B5563</color> <!-- neutral dark gray -->
+
+    <!-- Transparent overlays -->
+    <color name="finance_overlay">#661C2B22</color> <!-- subtle green tint for night overlays -->
+
+    <color name="black">#000000</color>
+
+</resources>
