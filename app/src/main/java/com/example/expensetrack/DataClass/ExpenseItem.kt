@@ -1,10 +1,18 @@
-package com.example.expensetrack.DataClass
+import com.google.gson.annotations.SerializedName
 
-data class TransactionItem(
-    val name: String,        // e.g. "Fresh Foods Market"
-    val category: String,    // e.g. "Groceries"
-    val amount: Double,      // e.g. -45.20
-    val date: String,        // e.g. "2025-09-30"
-    val notes: String? = null,   // optional notes, show in details
-    val budget: String? = null   // optional budget category (e.g. "Monthly Groceries")
+data class ExpenseItem(
+    //val id: Int,
+    @SerializedName("user_id")
+    val userId: Int,
+    val amount: Double,
+    @SerializedName("budget_id")
+    val budgetId: Int?,
+    @SerializedName("category_id")
+    val categoryId: Int?,
+    //@SerializedName("payment_method")
+    //val paymentMethod: String?,
+    val name: String,
+    val details: String,
+    @SerializedName("expense_date")
+    val expenseDate: String,
 )

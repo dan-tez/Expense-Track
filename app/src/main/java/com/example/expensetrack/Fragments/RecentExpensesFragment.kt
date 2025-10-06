@@ -1,5 +1,6 @@
 package com.example.expensetrack.ui.transactions
 
+import ExpenseItem
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -8,11 +9,12 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.expensetrack.DataClass.TransactionItem
 import com.example.expensetrack.R
 import com.example.expensetrack.databinding.FragmentRececentExpensesBinding
 import com.example.expensetrack.ui.expense.AddExpenseFragment
+import com.example.expensetrack.ui.expense.ExpenseViewModel
 import com.example.yourapp.ui.expenses.ExpenseFilterBottomSheet
 
 class RecentExpensesFragment : Fragment() {
@@ -22,35 +24,14 @@ class RecentExpensesFragment : Fragment() {
 
     private lateinit var adapter: RecentExpensesAdapter
 
-    private val allTransactions = listOf(
-        TransactionItem(
-            name = "Fresh Foods Market",
-            category = "Groceries",
-            amount = -45.20,
-            date = "2025-09-28",
-            notes = "Weekly vegetable shopping",
-            budget = "Household Budget"
-        ),
-        TransactionItem(
-            name = "Uber Ride",
-            category = "Transport",
-            amount = -12.50,
-            date = "2025-09-27",
-            notes = "Ride to airport",
-            budget = "Travel Budget"
-        ),
-        TransactionItem(
-            name = "Salary",
-            category = "Income",
-            amount = 2500.00,
-            date = "2025-09-25",
-            notes = "September salary",
-            budget = null
-        )
-    )
+    // ViewModel instance (using Kotlin property delegate)
+    private lateinit var viewModel: ExpenseViewModel
 
-    // Track filtered list
-    private var filteredTransactions: List<TransactionItem> = allTransactions
+
+
+    // Store all and filtered transactions
+    private var allTransactions: List<ExpenseItem> = emptyList()
+    private var filteredTransactions: List<ExpenseItem> = emptyList()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -58,17 +39,40 @@ class RecentExpensesFragment : Fragment() {
     ): View {
         _binding = FragmentRececentExpensesBinding.inflate(inflater, container, false)
 
+        viewModel = ViewModelProvider(this).get(ExpenseViewModel::class.java)
+
+
         setupRecyclerView()
+        setupObservers()
         setupSearch()
         setupClickListeners()
+
+        // Fetch expenses for a specific user (e.g., userId = 1)
+        viewModel.fetchExpenses(userId = 1)
 
         return binding.root
     }
 
     private fun setupRecyclerView() {
-        adapter = RecentExpensesAdapter(allTransactions)
+        adapter = RecentExpensesAdapter(emptyList())
         binding.rvTransactions.layoutManager = LinearLayoutManager(requireContext())
         binding.rvTransactions.adapter = adapter
+    }
+
+    private fun setupObservers() {
+        // Observe expense list from ViewModel
+        viewModel.expenses.observe(viewLifecycleOwner) { expenseList ->
+            allTransactions = expenseList ?: emptyList()
+            filteredTransactions = allTransactions
+            adapter.updateData(filteredTransactions)
+        }
+
+        // Observe status messages (loading, errors, etc.)
+        viewModel.statusMessage.observe(viewLifecycleOwner) { msg ->
+            if (!msg.isNullOrEmpty()) {
+                Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 
     private fun setupSearch() {
@@ -77,8 +81,8 @@ class RecentExpensesFragment : Fragment() {
                 val query = s.toString().lowercase()
                 val searched = filteredTransactions.filter {
                     it.name.lowercase().contains(query) ||
-                            it.category.lowercase().contains(query) ||
-                            (it.budget?.lowercase()?.contains(query) == true)
+                            (it.categoryId?.toString()?.contains(query) == true) ||
+                            (it.budgetId?.toString()?.contains(query) == true)
                 }
                 adapter.updateData(searched)
             }
@@ -126,22 +130,22 @@ class RecentExpensesFragment : Fragment() {
     ) {
         filteredTransactions = allTransactions.filter { item ->
             val matchesBudget = budget.isNullOrEmpty() ||
-                    (item.budget?.equals(budget, ignoreCase = true) == true)
+                    (item.budgetId?.toString()?.equals(budget, ignoreCase = true) == true)
 
             val matchesCategory = category.isNullOrEmpty() ||
-                    item.category.equals(category, ignoreCase = true)
+                    (item.categoryId?.toString()?.equals(category, ignoreCase = true) == true)
 
-            val matchesFromDate = fromDate.isNullOrEmpty() || item.date >= fromDate
-            val matchesToDate = toDate.isNullOrEmpty() || item.date <= toDate
+            val matchesFromDate = fromDate.isNullOrEmpty() || item.expenseDate >= fromDate
+            val matchesToDate = toDate.isNullOrEmpty() || item.expenseDate <= toDate
 
-            val matchesMinAmount = minAmount.isNullOrEmpty() || item.amount >= (minAmount.toDoubleOrNull() ?: Double.MIN_VALUE)
-            val matchesMaxAmount = maxAmount.isNullOrEmpty() || item.amount <= (maxAmount.toDoubleOrNull() ?: Double.MAX_VALUE)
+            val amount = item.amount
+            val matchesMinAmount = minAmount.isNullOrEmpty() || amount >= (minAmount.toDoubleOrNull() ?: Double.MIN_VALUE)
+            val matchesMaxAmount = maxAmount.isNullOrEmpty() || amount <= (maxAmount.toDoubleOrNull() ?: Double.MAX_VALUE)
 
             matchesBudget && matchesCategory && matchesFromDate && matchesToDate && matchesMinAmount && matchesMaxAmount
         }
 
         adapter.updateData(filteredTransactions)
-
         Toast.makeText(requireContext(), "Filters applied", Toast.LENGTH_SHORT).show()
     }
 

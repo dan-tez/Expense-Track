@@ -95,10 +95,10 @@
                     android:layout_marginTop="12dp">
 
                     <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etDescription"
+                        android:id="@+id/expense_name_input"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="Short Description"
+                        android:hint="Expense Name"
                         android:textColor="@color/finance_text"
                         android:textColorHint="@color/finance_text"
                         android:inputType="textCapSentences"/>
@@ -115,7 +115,7 @@
                     android:layout_marginTop="12dp">
 
                     <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etAmount"
+                        android:id="@+id/amount_input"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:hint="Amount"
@@ -157,7 +157,7 @@
                     android:layout_marginTop="12dp">
 
                     <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etNotes"
+                        android:id="@+id/details_input"
                         android:layout_width="match_parent"
                         android:layout_height="120dp"
                         android:gravity="top|start"

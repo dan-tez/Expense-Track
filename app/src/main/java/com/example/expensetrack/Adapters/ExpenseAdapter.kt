@@ -1,24 +1,24 @@
 package com.example.expensetrack.ui.transactions
 
+import ExpenseItem
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
-import com.example.expensetrack.DataClass.TransactionItem
 import com.example.expensetrack.databinding.ItemExpenseBinding
 
 class RecentExpensesAdapter(
-    private var items: List<TransactionItem>,
-    private val onItemClicked: ((TransactionItem) -> Unit)? = null
-) : RecyclerView.Adapter<RecentExpensesAdapter.TransactionViewHolder>() {
+    private var items: List<ExpenseItem>,
+    private val onItemClicked: ((ExpenseItem) -> Unit)? = null
+) : RecyclerView.Adapter<RecentExpensesAdapter.ExpenseViewHolder>() {
 
-    inner class TransactionViewHolder(private val binding: ItemExpenseBinding) :
+    inner class ExpenseViewHolder(private val binding: ItemExpenseBinding) :
         RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(item: TransactionItem) {
+        fun bind(item: ExpenseItem) {
             binding.txtTitle.text = item.name
-            binding.txtSubtitle.text = item.category
-            binding.txtDate.text = item.date
+            binding.txtSubtitle.text = item.categoryId.toString()
+            binding.txtDate.text = item.expenseDate
 
             // Format amount
             val amountText = if (item.amount < 0) {
@@ -44,18 +44,18 @@ class RecentExpensesAdapter(
         }
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TransactionViewHolder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ExpenseViewHolder {
         val binding = ItemExpenseBinding.inflate(LayoutInflater.from(parent.context), parent, false)
-        return TransactionViewHolder(binding)
+        return ExpenseViewHolder(binding)
     }
 
-    override fun onBindViewHolder(holder: TransactionViewHolder, position: Int) {
+    override fun onBindViewHolder(holder: ExpenseViewHolder, position: Int) {
         holder.bind(items[position])
     }
 
     override fun getItemCount(): Int = items.size
 
-    fun updateData(newItems: List<TransactionItem>) {
+    fun updateData(newItems: List<ExpenseItem>) {
         items = newItems
         notifyDataSetChanged()
     }
