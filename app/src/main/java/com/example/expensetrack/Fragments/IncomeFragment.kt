@@ -1,13 +1,17 @@
 package com.example.expensetrack.ui.income
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.expensetrack.DataClass.IncomeItem
 import com.example.expensetrack.R
+import com.example.expensetrack.ViewModels.IncomeViewModel
 import com.example.expensetrack.databinding.FragmentIncomesBinding
 import java.text.SimpleDateFormat
 import java.util.*
@@ -19,22 +23,27 @@ class IncomeFragment : Fragment() {
 
     private val dateFormatter = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
 
-    private val incomeList = listOf(
-        IncomeItem("Salary", "Company XYZ", 3500.0, "2025-09-23"),
-        IncomeItem("Freelance Project", "Client ABC", 1200.0, "2025-09-20"),
-        IncomeItem("Dividends", "Stock Portfolio", 200.0, "2025-09-15"),
-        IncomeItem("Gift", "Friend", 150.0, "2025-09-10"),
-        IncomeItem("Bonus", "Company XYZ", 500.0, "2025-09-05"),
-    )
+    private lateinit var viewModel: IncomeViewModel
 
     private lateinit var incomeAdapter: IncomeAdapter
+
+    private val incomeList = mutableListOf<IncomeItem>()
+
+    private val userId = 1
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
         _binding = FragmentIncomesBinding.inflate(inflater, container, false)
+
+        viewModel = ViewModelProvider(this).get(IncomeViewModel::class.java)
+
         setupUI()
+        setupObservers()
+
+        viewModel.fetchIncomes(userId)
+
         return binding.root
     }
 
@@ -70,36 +79,54 @@ class IncomeFragment : Fragment() {
 
     }
 
+
+    @SuppressLint("NotifyDataSetChanged")
+    private fun setupObservers() {
+        viewModel.incomes.observe(viewLifecycleOwner) { incomes ->
+            incomeList.clear()
+            incomeList.addAll(incomes)
+            incomeAdapter.notifyDataSetChanged()
+        }
+
+        viewModel.statusMessage.observe(viewLifecycleOwner) { msg ->
+            if (!msg.isNullOrEmpty()) {
+                Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
+
+            }
+        }
+    }
+
     private fun applyFilters(
         source: String?,
         fromDate: String?,
         toDate: String?,
         minAmount: String?
     ) {
-        var filteredList = incomeList
+        // Create a mutable copy of the original list
+        val filteredList = incomeList.toMutableList()
 
+        // Apply filters sequentially using removeIf (modifies list in place)
         if (!source.isNullOrEmpty()) {
-            filteredList =
-                filteredList.filter { it.source.contains(source, ignoreCase = true) }
+            filteredList.removeIf { !it.source.contains(source, ignoreCase = true) }
         }
 
         if (!fromDate.isNullOrEmpty()) {
-            filteredList =
-                filteredList.filter { it.date >= fromDate }
+            filteredList.removeIf { it.dateReceived < fromDate }
         }
 
         if (!toDate.isNullOrEmpty()) {
-            filteredList =
-                filteredList.filter { it.date <= toDate }
+            filteredList.removeIf { it.dateReceived > toDate }
         }
 
         if (!minAmount.isNullOrEmpty()) {
-            filteredList =
-                filteredList.filter { it.amount >= (minAmount.toDoubleOrNull() ?: 0.0) }
+            val minValue = minAmount.toDoubleOrNull() ?: 0.0
+            filteredList.removeIf { it.amount < minValue }
         }
 
+        // Update RecyclerView adapter
         incomeAdapter.updateList(filteredList)
     }
+
 
     override fun onDestroyView() {
         super.onDestroyView()

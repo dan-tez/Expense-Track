@@ -1,23 +1,36 @@
 package com.example.expensetrack.ui.income
 
+import android.app.DatePickerDialog
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModelProvider
+import com.example.expensetrack.DataClass.IncomeItem
+import com.example.expensetrack.ViewModels.IncomeViewModel
 import com.example.expensetrack.databinding.FragmentAddIncomeBinding
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
 
 class AddIncomeFragment : Fragment() {
 
     private var _binding: FragmentAddIncomeBinding? = null
     private val binding get() = _binding!!
 
+    private lateinit var viewModel: IncomeViewModel
+
+    private val dateFormatter = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
         _binding = FragmentAddIncomeBinding.inflate(inflater, container, false)
+        viewModel = ViewModelProvider(this).get(IncomeViewModel::class.java)
+
 
         setupUI()
 
@@ -33,25 +46,55 @@ class AddIncomeFragment : Fragment() {
             val date = binding.etIncomeDate.text.toString().trim()
 
             if (name.isEmpty() || source.isEmpty() || amount.isEmpty() || date.isEmpty()) {
-                Toast.makeText(requireContext(), "Please fill all fields", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), "Please fill all fields", Toast.LENGTH_SHORT)
+                    .show()
                 return@setOnClickListener
             }
 
-            // Here you can handle adding income to your database or list
-            Toast.makeText(requireContext(), "Income added: $name - $amount", Toast.LENGTH_SHORT).show()
+            val income = IncomeItem(
+                userId = 1,
+                amount = amount.toDouble(),
+                name = name,
+                source = source,
+                notes = "hello",
+                dateReceived = date
+            )
 
-            // Optionally clear fields
-            binding.etIncomeName.text?.clear()
-            binding.etIncomeSource.text?.clear()
-            binding.etIncomeAmount.text?.clear()
-            binding.etIncomeDate.text?.clear()
+            viewModel.addIncome(userId = 1, income = income) { success, message ->
+                requireActivity().runOnUiThread {
+                    Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
+                    if (success) {
+                        binding.etIncomeName.text?.clear()
+                        binding.etIncomeSource.text?.clear()
+                        binding.etIncomeAmount.text?.clear()
+                        binding.etIncomeDate.text?.clear()
+                    }
+                }
+            }
         }
 
-        // Optionally, setup a date picker for the date field
         binding.etIncomeDate.setOnClickListener {
-            // TODO: Implement date picker dialog
+            showDatePicker { selectedDate ->
+                binding.etIncomeDate.setText(selectedDate)
+            }
         }
     }
+
+        private fun showDatePicker(onDatePicked: (String) -> Unit) {
+            val calendar = Calendar.getInstance()
+            val dialog = DatePickerDialog(
+                requireContext(),
+                { _, year, month, dayOfMonth ->
+                    calendar.set(year, month, dayOfMonth)
+                    onDatePicked(dateFormatter.format(calendar.time))
+                },
+                calendar.get(Calendar.YEAR),
+                calendar.get(Calendar.MONTH),
+                calendar.get(Calendar.DAY_OF_MONTH)
+            )
+            dialog.show()
+        }
+
 
     override fun onDestroyView() {
         super.onDestroyView()
