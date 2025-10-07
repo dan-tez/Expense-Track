@@ -16,7 +16,7 @@ class IncomeAdapter(private var incomes: List<IncomeItem>) :
             binding.txtIncomeName.text = income.name
             binding.txtIncomeSource.text = income.source
             binding.txtIncomeAmount.text = "$${String.format("%.2f", income.amount)}"
-            binding.txtIncomeDate.text = income.date
+            binding.txtIncomeDate.text = income.dateReceived
         }
     }
 
