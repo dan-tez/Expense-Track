@@ -1,22 +1,37 @@
 package com.example.expensetrack.DataClass
 
+import com.google.gson.annotations.SerializedName
+
 data class BudgetItem(
-    val name: String,          // Budget name (e.g. "Groceries")
-    val category: String,      // Category (e.g. "Food & Drink")
-    val amount: Int,           // Budget limit amount
-    val spent: Int,            // Amount already spent
-    val startDate: String,       // Start date of the budget
-    val endDate: String,         // End date of the budget
-    val iconRes: Int , // Icon for UI
-    val period: String,
-    val limit : Int
+    @SerializedName("id")
+    val id: Int,
+
+    @SerializedName("user_id")
+    val userId: Int,
+
+    @SerializedName("name")
+    val name: String,
+
+    @SerializedName("total_amount")
+    val totalAmount: Double,
+
+    @SerializedName("start_date")
+    val startDate: String,
+
+    @SerializedName("end_date")
+    val endDate: String
 ) {
-    val remaining: Int
-        get() = (amount - spent).coerceAtLeast(0)
+    var spent: Double = 0.0  // you can update this dynamically in the app
+
+    val remaining: Double
+        get() = (totalAmount - spent).coerceAtLeast(0.0)
 
     val usedPercent: Int
-        get() = if (amount > 0) ((spent.toDouble() / amount) * 100).toInt().coerceIn(0, 100) else 0
+        get() = if (totalAmount> 0) ((spent / totalAmount) * 100).toInt().coerceIn(0, 100) else 0
 
     val leftPercent: Int
         get() = 100 - usedPercent
+
+    val isOverBudget: Boolean
+        get() = spent > totalAmount
 }
