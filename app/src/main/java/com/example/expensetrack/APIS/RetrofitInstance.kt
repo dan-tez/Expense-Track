@@ -6,7 +6,7 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 object RetrofitClient {
-    const val BASE_URL = "https://dui-bugs-magical-sam.trycloudflare.com"
+    const val BASE_URL = "http://192.168.1.186:5000"
 
 
     private val noAuthRetrofit: Retrofit = Retrofit.Builder()

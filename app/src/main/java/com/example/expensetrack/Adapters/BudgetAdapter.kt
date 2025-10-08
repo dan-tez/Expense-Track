@@ -30,9 +30,9 @@ class BudgetAdapter(private var items: List<BudgetItem>) :
         with(holder.binding) {
             // Budget title and amounts
             textCategory.text = item.name
-            textAmount.text = "$${item.spent} / $${item.amount}"
+            textAmount.text = "$${item.spent} / $${item.totalAmount}"
             textLeft.text = "${item.leftPercent}% left"
-            imageCategory.setImageResource(item.iconRes)
+            imageCategory.setImageResource(R.drawable.ic_food_placeholder)
 
             // ✅ Safely parse and format date strings
             val inputFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
