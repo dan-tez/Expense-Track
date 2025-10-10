@@ -8,7 +8,7 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
-import com.example.expensetrack.DataClass.IncomeItem
+import com.example.expensetrack.DataClass.IncomeRequest
 import com.example.expensetrack.ViewModels.IncomeViewModel
 import com.example.expensetrack.databinding.FragmentAddIncomeBinding
 import java.text.SimpleDateFormat
@@ -51,7 +51,7 @@ class AddIncomeFragment : Fragment() {
                 return@setOnClickListener
             }
 
-            val income = IncomeItem(
+            val income = IncomeRequest(
                 userId = 1,
                 amount = amount.toDouble(),
                 name = name,

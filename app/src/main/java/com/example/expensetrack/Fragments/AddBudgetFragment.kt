@@ -9,10 +9,9 @@ import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
-import com.example.expensetrack.DataClass.BudgetItem
+import com.example.expensetrack.DataClass.BudgetRequest
 import com.example.expensetrack.ViewModels.BudgetViewModel
 import com.example.expensetrack.databinding.FragmentAddBudgetBinding
-import retrofit2.Response.success
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
@@ -86,7 +85,7 @@ class AddBudgetFragment : Fragment() {
                 return@setOnClickListener
             }
 
-            val budget = BudgetItem(
+            val budget = BudgetRequest(
                 userId = userId,
                 name = budgetName,
                 totalAmount = amount,

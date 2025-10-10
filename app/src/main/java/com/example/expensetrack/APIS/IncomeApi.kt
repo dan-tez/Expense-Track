@@ -1,6 +1,7 @@
 package com.example.expensetrack.APIS
 
-import com.example.expensetrack.DataClass.IncomeItem
+import com.example.expensetrack.DataClass.IncomeRequest
+import com.example.expensetrack.DataClass.IncomeResponse
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
@@ -12,12 +13,12 @@ interface IncomeApi{
     @GET("/api/income/{user_id}")
     suspend fun getIncome(
         @Path("user_id") userId: Int
-    ): Response<List<IncomeItem>>
+    ): Response<List<IncomeResponse>>
 
     @POST("/api/income/{user_id}")
     suspend fun addIncome(
         @Path("user_id") userId: Int,
-        @Body income: IncomeItem
-        ): Response<Map<String, String>>
-
+        @Body income: IncomeRequest
+    ): Response<IncomeResponse>
 }
+

@@ -1,7 +1,8 @@
 
 package com.example.expensetrack.ui.expense
 
-import ExpenseItem
+
+import ExpenseRequest
 import android.app.DatePickerDialog
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -58,7 +59,7 @@ class AddExpenseFragment : Fragment() {
             val sdf = SimpleDateFormat("EEE, dd MMM yyyy HH:mm:ss 'GMT'", Locale.US)
             val expenseDate = sdf.format(Date())
 
-            val expense = ExpenseItem(
+            val expense = ExpenseRequest(
                 amount = amount,
                 details = details,
                 expenseDate = expenseDate,

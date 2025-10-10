@@ -1,6 +1,6 @@
 package com.example.expensetrack.ui.transactions
 
-import ExpenseItem
+import ExpenseResponse
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -30,8 +30,8 @@ class RecentExpensesFragment : Fragment() {
 
 
     // Store all and filtered transactions
-    private var allTransactions: List<ExpenseItem> = emptyList()
-    private var filteredTransactions: List<ExpenseItem> = emptyList()
+    private var allTransactions: List<ExpenseResponse> = emptyList()
+    private var filteredTransactions: List<ExpenseResponse> = emptyList()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
