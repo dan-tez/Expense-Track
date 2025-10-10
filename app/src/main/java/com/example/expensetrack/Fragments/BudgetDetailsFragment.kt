@@ -1,0 +1,95 @@
+package com.example.expensetrack.ui.budget
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModelProvider
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.expensetrack.DataClass.BudgetCategoryResponse
+import com.example.expensetrack.Fragments.AddCategoryFragment
+import com.example.expensetrack.R
+import com.example.expensetrack.ViewModels.BudgetViewModel
+import com.example.expensetrack.databinding.FragmentBudgetDetailsBinding
+import com.example.expensetrack.ui.category.CategoryAdapter
+
+class BudgetDetailsFragment : Fragment() {
+
+    private var _binding: FragmentBudgetDetailsBinding? = null
+    private val binding get() = _binding!!
+
+    private lateinit var viewModel: BudgetViewModel
+    private lateinit var categoryAdapter: CategoryAdapter
+    private val categories = mutableListOf<BudgetCategoryResponse>()
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentBudgetDetailsBinding.inflate(inflater, container, false)
+        viewModel = ViewModelProvider(this).get(BudgetViewModel::class.java)
+
+        // Setup RecyclerView for categories
+        setupCategoryRecyclerView()
+
+        val budgetId = arguments?.getInt("budgetId") ?: -1
+
+        // Fetch budget details
+        viewModel.fetchBudgetDetails(budgetId) { budget ->
+            requireActivity().runOnUiThread {
+                if (budget != null) {
+                    binding.tvBudgetName.text = budget.name
+                    binding.tvBudgetAmount.text = "₦${budget.totalAmount}"
+                    binding.tvBudgetStatus.text = budget.status ?: "Unknown"
+                    binding.tvIncomeId.text = budget.incomeSource?.toString() ?: "None"
+                    binding.tvStartDate.text = budget.startDate
+                    binding.tvEndDate.text = budget.endDate
+                    binding.tvCreatedAt.text = budget.createdAt ?: "N/A"
+                } else {
+                    binding.tvBudgetName.text = "Budget not found"
+                }
+            }
+        }
+
+        // Fetch budget categories
+        viewModel.fetchCategories(budgetId) { categoryList ->
+            requireActivity().runOnUiThread {
+                categories.clear()
+                categories.addAll(categoryList ?: emptyList()) // avoid null
+                categoryAdapter.updateList(categories)
+            }
+        }
+
+
+        // Close button
+        binding.btnClose.setOnClickListener {
+            parentFragmentManager.popBackStack()
+        }
+
+        // FAB to add category
+        binding.fabAdd.setOnClickListener {
+            parentFragmentManager.beginTransaction()
+                .replace(R.id.fragment_container, AddCategoryFragment(budgetId))
+                .addToBackStack(null)
+                .commit()
+        }
+
+        return binding.root
+    }
+
+    private fun setupCategoryRecyclerView() {
+        categoryAdapter = CategoryAdapter(categories) { category ->
+            // Handle category click if needed
+        }
+        binding.rvCategories.apply {
+            layoutManager = LinearLayoutManager(requireContext())
+            adapter = categoryAdapter
+        }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+}

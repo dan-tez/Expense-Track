@@ -22,6 +22,7 @@ data class BudgetRequest(
     @SerializedName("income_id")
     val incomeSource: Int? = null
 )
+
 data class BudgetResponse(
     @SerializedName("id")
     val id: Int,
@@ -42,7 +43,12 @@ data class BudgetResponse(
     val endDate: String,
 
     @SerializedName("income_id")
-    val incomeSource: Int? = null
+    val incomeSource: Int? = null,
+
+    val status: String? = null,
+
+    @SerializedName("created_at")
+    val createdAt: String? = null
 ) {
     var spent: Double = 0.0
 
