@@ -56,7 +56,18 @@ class BudgetFragment : Fragment() {
      * Initialize RecyclerView with adapter and layout manager.
      */
     private fun setupRecyclerView() {
-        adapter = BudgetAdapter(filteredItems)
+        adapter = BudgetAdapter(filteredItems) { selectedBudget ->
+            val fragment = BudgetDetailsFragment().apply {
+                arguments = Bundle().apply {
+                    putInt("budgetId", selectedBudget.id)
+                }
+            }
+            parentFragmentManager.beginTransaction()
+                .replace(R.id.fragment_container, fragment)
+                .addToBackStack(null)
+                .commit()
+        }
+
         binding.recyclerViewBudgets.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerViewBudgets.adapter = adapter
     }

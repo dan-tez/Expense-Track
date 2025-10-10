@@ -11,8 +11,9 @@ import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.*
 
-class BudgetAdapter(private var items: List<BudgetResponse>) :
-    RecyclerView.Adapter<BudgetAdapter.BudgetViewHolder>() {
+class BudgetAdapter(private var items: MutableList<BudgetResponse>,
+                    private val onItemClick: (BudgetResponse) -> Unit
+) : RecyclerView.Adapter<BudgetAdapter.BudgetViewHolder>() {
 
     inner class BudgetViewHolder(val binding: ItemBudgetBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -33,6 +34,10 @@ class BudgetAdapter(private var items: List<BudgetResponse>) :
             textAmount.text = "$${item.spent} / $${item.totalAmount}"
             textLeft.text = "${item.leftPercent}% left"
             imageCategory.setImageResource(R.drawable.ic_food_placeholder)
+
+            holder.itemView.setOnClickListener {
+                onItemClick(item) // 👈 trigger click event
+            }
 
             // ✅ Safely parse and format date strings
             val inputFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
@@ -77,7 +82,7 @@ class BudgetAdapter(private var items: List<BudgetResponse>) :
     override fun getItemCount() = items.size
 
     fun updateList(newList: List<BudgetResponse>) {
-        items = newList
+        items = newList as MutableList<BudgetResponse>
         notifyDataSetChanged()
     }
 }
