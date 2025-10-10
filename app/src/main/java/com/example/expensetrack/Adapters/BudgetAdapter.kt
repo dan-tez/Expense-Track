@@ -4,14 +4,14 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
-import com.example.expensetrack.DataClass.BudgetItem
+import com.example.expensetrack.DataClass.BudgetResponse
 import com.example.expensetrack.R
 import com.example.expensetrack.databinding.ItemBudgetBinding
 import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.*
 
-class BudgetAdapter(private var items: List<BudgetItem>) :
+class BudgetAdapter(private var items: List<BudgetResponse>) :
     RecyclerView.Adapter<BudgetAdapter.BudgetViewHolder>() {
 
     inner class BudgetViewHolder(val binding: ItemBudgetBinding) :
@@ -76,7 +76,7 @@ class BudgetAdapter(private var items: List<BudgetItem>) :
 
     override fun getItemCount() = items.size
 
-    fun updateList(newList: List<BudgetItem>) {
+    fun updateList(newList: List<BudgetResponse>) {
         items = newList
         notifyDataSetChanged()
     }

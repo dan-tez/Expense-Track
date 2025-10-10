@@ -5,12 +5,13 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.expensetrack.APIS.IncomeApi
 import com.example.expensetrack.APIS.RetrofitClient.createUnAuthedApi
-import com.example.expensetrack.DataClass.IncomeItem
+import com.example.expensetrack.DataClass.IncomeRequest
+import com.example.expensetrack.DataClass.IncomeResponse
 import kotlinx.coroutines.launch
 
 class IncomeViewModel : ViewModel() {
 
-    val incomes = MutableLiveData<List<IncomeItem>>()
+    val incomes = MutableLiveData<List<IncomeResponse>>()
 
     val statusMessage = MutableLiveData<String>()
 
@@ -37,7 +38,7 @@ class IncomeViewModel : ViewModel() {
         }
     }
 
-    fun addIncome(userId: Int, income: IncomeItem, onResult: (Boolean, String) -> Unit) {
+    fun addIncome(userId: Int, income: IncomeRequest, onResult: (Boolean, String) -> Unit) {
         viewModelScope.launch {
             try {
 

@@ -1,6 +1,7 @@
 package com.example.expensetrack.APIS
 
-import com.example.expensetrack.DataClass.BudgetItem
+import com.example.expensetrack.DataClass.BudgetRequest
+import com.example.expensetrack.DataClass.BudgetResponse
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
@@ -12,13 +13,13 @@ interface BudgetApi {
     @GET("/api/budget/{user_id}")
     suspend fun getBudgets(
         @Path("user_id") userId: Int
-    ): Response<List<BudgetItem>>
+    ): Response<List<BudgetResponse>>
 
     @POST("/api/budget/{user_id}")
     suspend fun addBudget(
         @Path("user_id") userId: Int,
-        @Body budget: BudgetItem
-    ): Response<BudgetItem>
+        @Body budget: BudgetRequest
+    ): Response<BudgetResponse>
 
 
 }

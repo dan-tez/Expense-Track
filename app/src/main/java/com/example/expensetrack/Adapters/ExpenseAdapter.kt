@@ -1,6 +1,6 @@
 package com.example.expensetrack.ui.transactions
 
-import ExpenseItem
+import ExpenseResponse
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
@@ -8,14 +8,14 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.expensetrack.databinding.ItemExpenseBinding
 
 class RecentExpensesAdapter(
-    private var items: List<ExpenseItem>,
-    private val onItemClicked: ((ExpenseItem) -> Unit)? = null
+    private var items: List<ExpenseResponse>,
+    private val onItemClicked: ((ExpenseResponse) -> Unit)? = null
 ) : RecyclerView.Adapter<RecentExpensesAdapter.ExpenseViewHolder>() {
 
     inner class ExpenseViewHolder(private val binding: ItemExpenseBinding) :
         RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(item: ExpenseItem) {
+        fun bind(item: ExpenseResponse) {
             binding.txtTitle.text = item.name
             binding.txtSubtitle.text = item.categoryId.toString()
             binding.txtDate.text = item.expenseDate
@@ -55,7 +55,7 @@ class RecentExpensesAdapter(
 
     override fun getItemCount(): Int = items.size
 
-    fun updateData(newItems: List<ExpenseItem>) {
+    fun updateData(newItems: List<ExpenseResponse>) {
         items = newItems
         notifyDataSetChanged()
     }

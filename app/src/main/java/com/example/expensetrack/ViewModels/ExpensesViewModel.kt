@@ -1,7 +1,8 @@
 package com.example.expensetrack.ui.expense
 
 import ExpenseApi
-import ExpenseItem
+import ExpenseRequest
+import ExpenseResponse
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -11,7 +12,7 @@ import kotlinx.coroutines.launch
 
 class ExpenseViewModel : ViewModel() {
 
-    val expenses = MutableLiveData<List<ExpenseItem>>()
+    val expenses = MutableLiveData<List<ExpenseResponse>>()
     val statusMessage = MutableLiveData<String>()
 
     // ✅ Fetch all expenses for a user
@@ -38,7 +39,7 @@ class ExpenseViewModel : ViewModel() {
     }
 
     // ✅ Add new expense
-    fun addExpense(userId: Int, expense: ExpenseItem, onResult: (Boolean, String) -> Unit) {
+    fun addExpense(userId: Int, expense: ExpenseRequest, onResult: (Boolean, String) -> Unit) {
         viewModelScope.launch {
             try {
                 val api = createUnAuthedApi<ExpenseApi>()

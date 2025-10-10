@@ -10,7 +10,7 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.expensetrack.DataClass.BudgetItem
+import com.example.expensetrack.DataClass.BudgetResponse
 import com.example.expensetrack.R
 import com.example.expensetrack.ViewModels.BudgetViewModel
 import com.example.expensetrack.databinding.FragmentBudgetBinding
@@ -28,8 +28,8 @@ class BudgetFragment : Fragment() {
     private lateinit var viewModel: BudgetViewModel
 
     // Lists for all and filtered budgets
-    private val budgets = mutableListOf<BudgetItem>()
-    private var filteredItems = mutableListOf<BudgetItem>()
+    private val budgets = mutableListOf<BudgetResponse>()
+    private var filteredItems = mutableListOf<BudgetResponse>()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,

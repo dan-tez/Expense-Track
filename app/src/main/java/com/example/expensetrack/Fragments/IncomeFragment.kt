@@ -9,7 +9,7 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.expensetrack.DataClass.IncomeItem
+import com.example.expensetrack.DataClass.IncomeResponse
 import com.example.expensetrack.R
 import com.example.expensetrack.ViewModels.IncomeViewModel
 import com.example.expensetrack.databinding.FragmentIncomesBinding
@@ -27,7 +27,7 @@ class IncomeFragment : Fragment() {
 
     private lateinit var incomeAdapter: IncomeAdapter
 
-    private val incomeList = mutableListOf<IncomeItem>()
+    private val incomeList = mutableListOf<IncomeResponse>()
 
     private val userId = 1
 

@@ -5,12 +5,13 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.expensetrack.APIS.BudgetApi
 import com.example.expensetrack.APIS.RetrofitClient.createUnAuthedApi
-import com.example.expensetrack.DataClass.BudgetItem
+import com.example.expensetrack.DataClass.BudgetRequest
+import com.example.expensetrack.DataClass.BudgetResponse
 import kotlinx.coroutines.launch
 
 class BudgetViewModel: ViewModel() {
 
-    val budgets = MutableLiveData<List<BudgetItem>>()
+    val budgets = MutableLiveData<List<BudgetResponse>>()
 
     val  statusMessage = MutableLiveData<String>()
 
@@ -36,7 +37,7 @@ class BudgetViewModel: ViewModel() {
         }
     }
 
-    fun addBudget(userId: Int, budget: BudgetItem, callback: (Boolean) -> Unit) {
+    fun addBudget(userId: Int, budget: BudgetRequest, callback: (Boolean) -> Unit) {
         viewModelScope.launch {
             try {
                 val api = createUnAuthedApi<BudgetApi>()

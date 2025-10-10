@@ -1,18 +1,17 @@
 package com.example.expensetrack.ui.income
 
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.example.expensetrack.DataClass.IncomeItem
+import com.example.expensetrack.DataClass.IncomeResponse
 import com.example.expensetrack.databinding.ItemIncomeBinding
 
-class IncomeAdapter(private var incomes: List<IncomeItem>) :
+class IncomeAdapter(private var incomes: List<IncomeResponse>) :
     RecyclerView.Adapter<IncomeAdapter.IncomeViewHolder>() {
 
     inner class IncomeViewHolder(val binding: ItemIncomeBinding) :
         RecyclerView.ViewHolder(binding.root) {
-        fun bind(income: IncomeItem) {
+        fun bind(income: IncomeResponse) {
             binding.txtIncomeName.text = income.name
             binding.txtIncomeSource.text = income.source
             binding.txtIncomeAmount.text = "$${String.format("%.2f", income.amount)}"
@@ -33,7 +32,7 @@ class IncomeAdapter(private var incomes: List<IncomeItem>) :
 
     override fun getItemCount(): Int = incomes.size
 
-    fun updateList(newList: List<IncomeItem>) {
+    fun updateList(newList: List<IncomeResponse>) {
         incomes = newList
         notifyDataSetChanged()
     }
