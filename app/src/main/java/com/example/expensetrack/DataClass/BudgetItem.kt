@@ -3,8 +3,8 @@ package com.example.expensetrack.DataClass
 import com.google.gson.annotations.SerializedName
 
 data class BudgetItem(
-    @SerializedName("id")
-    val id: Int,
+    //@SerializedName("id")
+    //val id: Int,
 
     @SerializedName("user_id")
     val userId: Int,
@@ -19,7 +19,10 @@ data class BudgetItem(
     val startDate: String,
 
     @SerializedName("end_date")
-    val endDate: String
+    val endDate: String,
+
+    @SerializedName("income_id")
+    val incomeSource: Int? = null
 ) {
     var spent: Double = 0.0  // you can update this dynamically in the app
 
