@@ -42,7 +42,14 @@ class IncomeFragment : Fragment() {
         setupUI()
         setupObservers()
 
-        viewModel.fetchIncomes(userId)
+        viewModel.fetchIncomes(userId) { incomeList ->
+            if (incomeList != null) {
+                // ✅ handle fetched list
+            } else {
+                Toast.makeText(requireContext(), "Failed to load incomes", Toast.LENGTH_SHORT).show()
+            }
+        }
+
 
         return binding.root
     }
