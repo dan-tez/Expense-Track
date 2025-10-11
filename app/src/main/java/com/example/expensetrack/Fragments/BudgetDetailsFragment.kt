@@ -13,6 +13,7 @@ import com.example.expensetrack.R
 import com.example.expensetrack.ViewModels.BudgetViewModel
 import com.example.expensetrack.databinding.FragmentBudgetDetailsBinding
 import com.example.expensetrack.ui.category.CategoryAdapter
+import com.example.expensetrack.ui.transactions.RecentExpensesFragment
 
 class BudgetDetailsFragment : Fragment() {
 
@@ -79,8 +80,16 @@ class BudgetDetailsFragment : Fragment() {
     }
 
     private fun setupCategoryRecyclerView() {
-        categoryAdapter = CategoryAdapter(categories) { category ->
-            // Handle category click if needed
+        categoryAdapter = CategoryAdapter(categories) { selectedCategory ->
+            val fragment = RecentExpensesFragment().apply {
+                arguments = Bundle().apply {
+                    putInt("categoryId", selectedCategory.id)
+                }
+            }
+                parentFragmentManager.beginTransaction()
+                    .replace(R.id.fragment_container, fragment)
+                    .addToBackStack(null)
+                    .commit()
         }
         binding.rvCategories.apply {
             layoutManager = LinearLayoutManager(requireContext())

@@ -1,5 +1,6 @@
 package com.example.expensetrack.api
 
+import ExpenseResponse
 import com.example.expensetrack.DataClass.BudgetCategoryRequest
 import com.example.expensetrack.DataClass.BudgetCategoryResponse
 import retrofit2.Response
@@ -19,4 +20,9 @@ interface BudgetCategoryApi {
         @Path("budgetId") budgetId: Int,
         @Body category: BudgetCategoryRequest
     ): Response<BudgetCategoryResponse>
+
+    @GET("/api/budgetCategories/expenses/{category_id}")
+    suspend fun getExpenses(
+        @Path("category_id") categoryId: Int
+    ): Response<List<ExpenseResponse>>
 }

@@ -15,4 +15,9 @@ interface ExpenseApi {
         @Path("user_id") userId: Int,
         @Body expense: ExpenseRequest
     ): Response<ExpenseResponse>
+
+    @GET("/api/expenses/details/{expense_id}")
+    suspend fun getExpenseDetails(
+        @Path("expense_id") expenseId: Int
+    ): Response<ExpenseResponse>
 }

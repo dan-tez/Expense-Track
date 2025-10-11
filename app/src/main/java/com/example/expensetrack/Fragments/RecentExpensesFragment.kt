@@ -11,6 +11,7 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.expensetrack.Fragments.ExpenseDetailsFragment
 import com.example.expensetrack.R
 import com.example.expensetrack.databinding.FragmentRececentExpensesBinding
 import com.example.expensetrack.ui.expense.AddExpenseFragment
@@ -23,13 +24,8 @@ class RecentExpensesFragment : Fragment() {
     private val binding get() = _binding!!
 
     private lateinit var adapter: RecentExpensesAdapter
-
-    // ViewModel instance (using Kotlin property delegate)
     private lateinit var viewModel: ExpenseViewModel
 
-
-
-    // Store all and filtered transactions
     private var allTransactions: List<ExpenseResponse> = emptyList()
     private var filteredTransactions: List<ExpenseResponse> = emptyList()
 
@@ -38,36 +34,71 @@ class RecentExpensesFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         _binding = FragmentRececentExpensesBinding.inflate(inflater, container, false)
-
         viewModel = ViewModelProvider(this).get(ExpenseViewModel::class.java)
-
 
         setupRecyclerView()
         setupObservers()
         setupSearch()
         setupClickListeners()
 
-        // Fetch expenses for a specific user (e.g., userId = 1)
-        viewModel.fetchExpenses(userId = 1)
+        // Load expenses (decides whether to fetch by category or user)
+        loadExpenses()
 
         return binding.root
     }
 
+    /**
+     * Decides whether to fetch expenses by category or for all user expenses.
+     */
+    private fun loadExpenses() {
+        val categoryId = arguments?.getInt("categoryId") ?: -1
+        val userId = 1 // Replace with actual logged-in user ID if available
+
+        if (categoryId != -1) {
+            // ✅ Fetch category-specific expenses
+            viewModel.fetchCategoryExpenses(categoryId) { expenseResponses ->
+                requireActivity().runOnUiThread {
+                    if (!expenseResponses.isNullOrEmpty()) {
+                        filteredTransactions = expenseResponses
+                        adapter.updateData(filteredTransactions)
+                    } else {
+                        Toast.makeText(
+                            requireContext(),
+                            "No expenses found for this category",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
+            }
+        } else {
+            // ✅ Fetch all user expenses
+            viewModel.fetchExpenses(userId)
+        }
+    }
+
     private fun setupRecyclerView() {
-        adapter = RecentExpensesAdapter(emptyList())
+        adapter = RecentExpensesAdapter(filteredTransactions) { expenseResponse ->
+            val fragment = ExpenseDetailsFragment().apply {
+                arguments = Bundle().apply {
+                    putInt("expenseId", expenseResponse.id)
+                }
+            }
+            parentFragmentManager.beginTransaction()
+                .replace(R.id.fragment_container, fragment)
+                .addToBackStack(null)
+                .commit()
+        }
         binding.rvTransactions.layoutManager = LinearLayoutManager(requireContext())
         binding.rvTransactions.adapter = adapter
     }
 
     private fun setupObservers() {
-        // Observe expense list from ViewModel
         viewModel.expenses.observe(viewLifecycleOwner) { expenseList ->
             allTransactions = expenseList ?: emptyList()
             filteredTransactions = allTransactions
             adapter.updateData(filteredTransactions)
         }
 
-        // Observe status messages (loading, errors, etc.)
         viewModel.statusMessage.observe(viewLifecycleOwner) { msg ->
             if (!msg.isNullOrEmpty()) {
                 Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
@@ -93,7 +124,6 @@ class RecentExpensesFragment : Fragment() {
     }
 
     private fun setupClickListeners() {
-        // Navigate to Add Expense
         binding.btnAddExpense.setOnClickListener {
             parentFragmentManager.beginTransaction()
                 .replace(R.id.fragment_container, AddExpenseFragment())
@@ -101,7 +131,6 @@ class RecentExpensesFragment : Fragment() {
                 .commit()
         }
 
-        // Open filter bottom sheet
         binding.btnFilter.setOnClickListener {
             val bottomSheet = ExpenseFilterBottomSheet()
             bottomSheet.filterListener = object : ExpenseFilterBottomSheet.OnFilterAppliedListener {
