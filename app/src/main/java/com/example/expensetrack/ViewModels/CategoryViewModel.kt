@@ -20,13 +20,14 @@ class CategoryViewModel : ViewModel() {
 
     // Example Retrofit API
     private val api = createUnAuthedApi<BudgetCategoryApi>()
-/*
-    fun fetchCategories(budgetId: Int) {
+
+    fun fetchCategories(budgetId: Int, onResult: (List<BudgetCategoryResponse>?) -> Unit) {
         viewModelScope.launch {
             try {
                 val response = api.getCategories(budgetId)
                 if (response.isSuccessful) {
                     _categories.postValue(response.body())
+                    onResult(response.body())
                 } else {
                     _statusMessage.postValue("Failed to load categories: ${response.code()}")
                 }
@@ -34,7 +35,7 @@ class CategoryViewModel : ViewModel() {
                 _statusMessage.postValue("Error: ${e.message}")
             }
         }
-    }*/
+    }
 
     fun addCategory(budgetId: Int,categoryRequest: BudgetCategoryRequest) {
         viewModelScope.launch {
