@@ -23,7 +23,7 @@ class BudgetViewModel: ViewModel() {
     val categories: LiveData<List<BudgetCategoryResponse>> = _categories
 
     private val _statusMessage = MutableLiveData<String>()
-    fun fetchBudgets(userId: Int) {
+    fun fetchBudgets(userId: Int, onResult: (List<BudgetResponse>?) -> Unit) {
 
         viewModelScope.launch {
 
@@ -34,6 +34,8 @@ class BudgetViewModel: ViewModel() {
                 if (response.isSuccessful) {
                     val budgetList = response.body() ?: emptyList()
                     budgets.postValue(budgetList)
+                    statusMessage.postValue("Fetched ${budgetList.size} budgets")
+                    onResult(budgetList)
                 } else {
                     statusMessage.postValue("Failed to fetch budgets: ${response.code()}")
                 }

@@ -47,7 +47,14 @@ class BudgetFragment : Fragment() {
         setupObservers()
 
         // Fetch budgets for the current user (example userId = 1)
-        viewModel.fetchBudgets(1)
+        viewModel.fetchBudgets(1) { budgetList ->
+            if (budgetList != null) {
+
+            } else {
+                Toast.makeText(requireContext(), "Failed to load budgets", Toast.LENGTH_SHORT).show()
+            }
+
+        }
 
         return binding.root
     }
