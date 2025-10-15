@@ -97,6 +97,15 @@ class RecentExpensesFragment : Fragment() {
             allTransactions = expenseList ?: emptyList()
             filteredTransactions = allTransactions
             adapter.updateData(filteredTransactions)
+
+            // Show empty state if no expenses
+            if (filteredTransactions.isEmpty()) {
+                binding.emptyStateLayout.visibility = View.VISIBLE
+                binding.rvTransactions.visibility = View.GONE
+            } else {
+                binding.emptyStateLayout.visibility = View.GONE
+                binding.rvTransactions.visibility = View.VISIBLE
+            }
         }
 
         viewModel.statusMessage.observe(viewLifecycleOwner) { msg ->
@@ -105,6 +114,7 @@ class RecentExpensesFragment : Fragment() {
             }
         }
     }
+
 
     private fun setupSearch() {
         binding.inputSearch.addTextChangedListener(object : TextWatcher {
