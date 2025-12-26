@@ -19,7 +19,9 @@ interface BudgetApi {
     //fetch budget details using budget_id
 
     @GET("/api/budget/{id}")
-    suspend fun getBudgetDetails(@Path("id") id: Int): Response<BudgetResponse>
+    suspend fun getBudgetDetails(
+        @Path("id") id: Int
+    ): Response<BudgetResponse>
 
     //add new budget
 
