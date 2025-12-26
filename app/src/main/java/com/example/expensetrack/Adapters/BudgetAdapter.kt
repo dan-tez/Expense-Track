@@ -39,25 +39,31 @@ class BudgetAdapter(private var items: MutableList<BudgetResponse>,
                 onItemClick(item) // 👈 trigger click event
             }
 
-            // ✅ Safely parse and format date strings
-            val inputFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
-            val outputFormat = SimpleDateFormat("MMM dd", Locale.getDefault())
-            val start = try {
-                inputFormat.parse(item.startDate)
-            } catch (e: ParseException) {
-                null
-            }
-            val end = try {
-                inputFormat.parse(item.endDate)
-            } catch (e: ParseException) {
-                null
+            val expenseDateParser = SimpleDateFormat(
+                "EEE, dd MMM yyyy HH:mm:ss z",
+                Locale.ENGLISH
+            )
+
+            val displayDateFormatter = SimpleDateFormat(
+                "dd MMMM yyyy",
+                Locale.ENGLISH
+            )
+
+            val formattedDateRange = try {
+                val startExpenseDate = expenseDateParser.parse(item.startDate)
+                val endExpenseDate = expenseDateParser.parse(item.endDate)
+
+                if (startExpenseDate != null && endExpenseDate != null) {
+                    "${displayDateFormatter.format(startExpenseDate)} - " +
+                            displayDateFormatter.format(endExpenseDate)
+                } else {
+                    "N/A"
+                }
+            } catch (e: Exception) {
+                "N/A"
             }
 
-            textDateRange.text = if (start != null && end != null) {
-                "${outputFormat.format(start)} - ${outputFormat.format(end)}"
-            } else {
-                "${item.startDate} - ${item.endDate}" // fallback if parsing fails
-            }
+            textDateRange.text = formattedDateRange
 
             // ✅ Progress bar handling
             if (item.leftPercent <= 0) {

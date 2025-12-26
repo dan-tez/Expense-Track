@@ -6,6 +6,8 @@ import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.example.expensetrack.databinding.ItemExpenseBinding
+import java.text.SimpleDateFormat
+import java.util.Locale
 
 class RecentExpensesAdapter(
     private var items: List<ExpenseResponse>,
@@ -16,9 +18,27 @@ class RecentExpensesAdapter(
         RecyclerView.ViewHolder(binding.root) {
 
         fun bind(item: ExpenseResponse) {
+            val input = item.expenseDate
+
+            val formattedDate = try {
+                val parser = SimpleDateFormat(
+                    "EEE, dd MMM yyyy HH:mm:ss z",
+                    Locale.ENGLISH
+                )
+                val formatter = SimpleDateFormat(
+                    "EEEE dd MMMM yyyy",
+                    Locale.ENGLISH
+                )
+                formatter.format(parser.parse(input))
+            } catch (e: Exception) {
+                "N/A"
+            }
+
+            binding.txtDate.text = formattedDate
             binding.txtTitle.text = item.name
             binding.txtSubtitle.text = item.categoryId.toString()
-            binding.txtDate.text = item.expenseDate
+
+
 
             // Format amount
             val amountText = if (item.amount < 0) {
