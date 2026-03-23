@@ -7,7 +7,7 @@ import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.expensetrack.APIS.RetrofitClient.createUnAuthedApi
+import com.example.expensetrack.APIS.ApiClient.createUnAuthedApi
 import com.example.expensetrack.api.BudgetCategoryApi
 import kotlinx.coroutines.launch
 

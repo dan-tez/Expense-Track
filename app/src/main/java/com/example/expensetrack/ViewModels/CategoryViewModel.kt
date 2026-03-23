@@ -4,7 +4,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.expensetrack.APIS.RetrofitClient.createUnAuthedApi
+import com.example.expensetrack.APIS.ApiClient.createUnAuthedApi
 import com.example.expensetrack.DataClass.BudgetCategoryRequest
 import com.example.expensetrack.DataClass.BudgetCategoryResponse
 import com.example.expensetrack.api.BudgetCategoryApi
