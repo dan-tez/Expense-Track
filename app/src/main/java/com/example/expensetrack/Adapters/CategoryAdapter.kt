@@ -14,9 +14,9 @@ class CategoryAdapter(
     inner class CategoryViewHolder(val binding: ItemCategoryBinding) :
         RecyclerView.ViewHolder(binding.root) {
         fun bind(item: BudgetCategoryResponse) {
-            binding.tvCategoryName.text = "Name: ${item.name}"
-            binding.tvCategoryDescription.text = "Description: ${ item.description }"
-            binding.tvCategoryAmount.text = "AMount: Ksh: ${item.allocatedAmount}"
+            binding.tvCategoryName.text = item.name
+            binding.tvCategoryDescription.text = item.description
+            binding.tvCategoryAmount.text = "Ksh ${item.allocatedAmount}"
 
             binding.root.setOnClickListener {
                 onItemClick(item)

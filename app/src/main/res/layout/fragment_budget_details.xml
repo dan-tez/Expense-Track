@@ -5,35 +5,37 @@
     android:layout_height="match_parent"
     android:background="@color/finance_background">
 
-    <!-- Scrollable content -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:padding="16dp">
+        android:clipToPadding="false"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="80dp"> <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
-
-            <!-- Budget Overview -->
-            <TextView
-                android:id="@+id/tvBudgetName"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Budget Name"
-                android:textStyle="bold"
-                android:textSize="18sp"
-                android:textColor="@color/finance_primary"
-                android:layout_marginBottom="8dp" />
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:layout_marginBottom="24dp"> <TextView
+            android:id="@+id/tvBudgetName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Budget Name"
+            android:textStyle="bold"
+            android:textSize="20sp" android:textColor="@color/finance_primary"
+            android:layout_marginBottom="8dp" />
 
             <TextView
                 android:id="@+id/tvBudgetAmount"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="₦200.00"
-                android:textSize="16sp"
-                android:textStyle="bold"
+                android:textSize="18sp" android:textStyle="bold"
                 android:textColor="@color/finance_text"
                 android:layout_marginBottom="4dp" />
 
@@ -44,105 +46,159 @@
                 android:text="Active"
                 android:textStyle="italic"
                 android:textSize="14sp"
-                android:textColor="@color/finance_text"
-                android:layout_marginBottom="16dp" />
+                android:textColor="@color/finance_text" />
+        </LinearLayout>
 
-            <!-- Budget Details -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Details"
+            android:textColor="@color/finance_primary"
+            android:textStyle="bold"
+            android:textSize="18sp"
+            android:layout_marginBottom="8dp"/>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp">
+
             <TextView
+                android:id="@+id/label_income"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Linked Income:"
                 android:textColor="@color/finance_text"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/label_start_date"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Start Date:"
+                android:textColor="@color/finance_text"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/label_income" />
+
+            <TextView
+                android:id="@+id/label_end_date"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="End Date:"
+                android:textColor="@color/finance_text"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/label_start_date" />
+
+            <TextView
+                android:id="@+id/label_created_at"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Created At:"
+                android:textColor="@color/finance_text"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/label_end_date" />
+
+            <androidx.constraintlayout.widget.Barrier
+                android:id="@+id/barrier_labels"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:barrierDirection="end"
+                app:barrierMargin="16dp"
+                app:constraint_referenced_ids="label_income,label_start_date,label_end_date,label_created_at" />
 
             <TextView
                 android:id="@+id/tvIncomeId"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:text="1"
                 android:textColor="@color/finance_text"
-                android:layout_marginBottom="8dp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Start Date:"
-                android:textColor="@color/finance_text"
-                android:textStyle="bold" />
+                android:gravity="left"
+                app:layout_constraintBaseline_toBaselineOf="@id/label_income"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/barrier_labels" />
 
             <TextView
                 android:id="@+id/tvStartDate"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:text="Fri, 10 Oct 2025"
                 android:textColor="@color/finance_text"
-                android:layout_marginBottom="8dp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="End Date:"
-                android:textColor="@color/finance_text"
-                android:textStyle="bold" />
+                android:gravity="left"
+                app:layout_constraintBaseline_toBaselineOf="@id/label_start_date"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/barrier_labels" />
 
             <TextView
                 android:id="@+id/tvEndDate"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:text="Wed, 22 Oct 2025"
                 android:textColor="@color/finance_text"
-                android:layout_marginBottom="8dp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Created At:"
-                android:textColor="@color/finance_text"
-                android:textStyle="bold" />
+                android:gravity="left"
+                app:layout_constraintBaseline_toBaselineOf="@id/label_end_date"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/barrier_labels" />
 
             <TextView
                 android:id="@+id/tvCreatedAt"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:text="Fri, 10 Oct 2025 19:40:31 GMT"
                 android:textColor="@color/finance_text"
-                android:layout_marginBottom="16dp" />
+                android:gravity="left"
+                app:layout_constraintBaseline_toBaselineOf="@id/label_created_at"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/barrier_labels" />
 
-            <!-- Close Button -->
-            <Button
-                android:id="@+id/btnClose"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:backgroundTint="@color/finance_overlay"
-                android:textColor="@color/finance_primary"
-                android:text="Close"
-                android:textAllCaps="false"
-                android:padding="12dp"
-                android:layout_marginBottom="16dp" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <!-- RecyclerView for Categories -->
-            <TextView
-                android:id="@+id/tvCategories"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:gravity="center"
-                android:text="Categories In the Budget"
-                android:textColor="@color/finance_primary"
-                android:textSize="18sp"
-                android:textStyle="bold" />
+        <TextView
+            android:id="@+id/tvCategories"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:text="Categories In the Budget"
+            android:textColor="@color/finance_primary"
+            android:textSize="18sp"
+            android:textStyle="bold" />
 
-            <androidx.recyclerview.widget.RecyclerView
+        <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvCategories"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"/>
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp"/>
+            <Button
+            android:id="@+id/btnClose"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/finance_overlay"
+            android:textColor="@color/finance_primary"
+            android:text="Close"
+            android:textAllCaps="false"
+            android:padding="12dp" />
 
+        <Button
+            android:id="@+id/btnAddCategories"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/finance_overlay"
+            android:textColor="@color/finance_primary"
+            android:text="Add Category"
+            android:textAllCaps="false"
+            android:padding="12dp" />
 
-        </LinearLayout>
+    </LinearLayout>
     </ScrollView>
 
-    <!-- Floating Action Button (+) -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabAdd"
         android:layout_width="wrap_content"

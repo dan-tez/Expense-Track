@@ -10,6 +10,8 @@ import androidx.lifecycle.ViewModelProvider
 import com.example.expensetrack.databinding.FragmentExpenseDetailsBinding
 import com.example.expensetrack.ui.expense.ExpenseViewModel
 import com.example.expensetrack.ui.transactions.RecentExpensesAdapter
+import java.text.SimpleDateFormat
+import java.util.Locale
 
 class ExpenseDetailsFragment : Fragment() {
     private var _binding: FragmentExpenseDetailsBinding? = null
@@ -30,14 +32,32 @@ class ExpenseDetailsFragment : Fragment() {
 
         expenseId = arguments?.getInt("expenseId") ?: -1
 
+
         viewModel.fetchExpenseDetails(expenseId) { expenseResponse ->
             if (expenseResponse != null) {
                 expense = expenseResponse
+
+                val input = expense.expenseDate
+
+                val formattedDate = try {
+                    val parser = SimpleDateFormat(
+                        "EEE, dd MMM yyyy HH:mm:ss z",
+                        Locale.ENGLISH
+                    )
+                    val formatter = SimpleDateFormat(
+                        "EEEE dd MMMM yyyy",
+                        Locale.ENGLISH
+                    )
+                    formatter.format(parser.parse(input))
+                } catch (e: Exception) {
+                    "N/A"
+                }
+
                 binding.tvExpenseTitle.text = expense.name
                 binding.tvExpenseName.text = expense.name
                 binding.tvExpenseAmount.text = "₦${expense.amount}"
                 binding.tvExpenseDetails.text = expense.details
-                binding.tvExpenseDate.text = expense.expenseDate
+                binding.tvExpenseDate.text = formattedDate
                 binding.tvBudgetId.text = expense.budgetId?.toString() ?: "N/A"
                 binding.tvCategoryId.text = expense.categoryId?.toString() ?: "N/A"
             } else {

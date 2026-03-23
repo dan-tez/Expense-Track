@@ -5,6 +5,8 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.example.expensetrack.DataClass.IncomeResponse
 import com.example.expensetrack.databinding.ItemIncomeBinding
+import java.text.SimpleDateFormat
+import java.util.Locale
 
 class IncomeAdapter(private var incomes: List<IncomeResponse>) :
     RecyclerView.Adapter<IncomeAdapter.IncomeViewHolder>() {
@@ -12,10 +14,27 @@ class IncomeAdapter(private var incomes: List<IncomeResponse>) :
     inner class IncomeViewHolder(val binding: ItemIncomeBinding) :
         RecyclerView.ViewHolder(binding.root) {
         fun bind(income: IncomeResponse) {
+
+            val input = income.dateReceived
+
+            val formattedDate = try {
+                val parser = SimpleDateFormat(
+                    "EEE, dd MMM yyyy HH:mm:ss z",
+                    Locale.ENGLISH
+                )
+                val formatter = SimpleDateFormat(
+                    "dd MMMM yyyy",
+                    Locale.ENGLISH
+                )
+                formatter.format(parser.parse(input))
+            } catch (e: Exception) {
+                "N/A"
+            }
+
             binding.txtIncomeName.text = income.name
             binding.txtIncomeSource.text = income.source
             binding.txtIncomeAmount.text = "$${String.format("%.2f", income.amount)}"
-            binding.txtIncomeDate.text = income.dateReceived
+            binding.txtIncomeDate.text = formattedDate
         }
     }
 
@@ -36,4 +55,5 @@ class IncomeAdapter(private var incomes: List<IncomeResponse>) :
         incomes = newList
         notifyDataSetChanged()
     }
+
 }

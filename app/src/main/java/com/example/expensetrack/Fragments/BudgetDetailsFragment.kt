@@ -14,6 +14,8 @@ import com.example.expensetrack.ViewModels.BudgetViewModel
 import com.example.expensetrack.databinding.FragmentBudgetDetailsBinding
 import com.example.expensetrack.ui.category.CategoryAdapter
 import com.example.expensetrack.ui.transactions.RecentExpensesFragment
+import java.text.SimpleDateFormat
+import java.util.Locale
 
 class BudgetDetailsFragment : Fragment() {
 
@@ -44,9 +46,29 @@ class BudgetDetailsFragment : Fragment() {
                     binding.tvBudgetAmount.text = "₦${budget.totalAmount}"
                     binding.tvBudgetStatus.text = budget.status ?: "Unknown"
                     binding.tvIncomeId.text = budget.incomeSource?.toString() ?: "None"
-                    binding.tvStartDate.text = budget.startDate
-                    binding.tvEndDate.text = budget.endDate
-                    binding.tvCreatedAt.text = budget.createdAt ?: "N/A"
+
+                    val budgetDateParser = SimpleDateFormat(
+                        "EEE, dd MMM yyyy HH:mm:ss z",
+                        Locale.ENGLISH
+                    )
+
+                    val budgetDisplayFormatter = SimpleDateFormat(
+                        "EEEE dd MMMM yyyy",
+                        Locale.ENGLISH
+                    )
+
+                    fun formatBudgetDate(rawDate: String?): String =
+                        try {
+                            rawDate?.let {
+                                budgetDisplayFormatter.format(budgetDateParser.parse(it))
+                            } ?: "N/A"
+                        } catch (e: Exception) {
+                            "N/A"
+                        }
+
+                    binding.tvStartDate.text = formatBudgetDate(budget.startDate)
+                    binding.tvEndDate.text = formatBudgetDate(budget.endDate)
+                    binding.tvCreatedAt.text = formatBudgetDate(budget.createdAt)
                 } else {
                     binding.tvBudgetName.text = "Budget not found"
                 }
@@ -70,6 +92,13 @@ class BudgetDetailsFragment : Fragment() {
 
         // FAB to add category
         binding.fabAdd.setOnClickListener {
+            parentFragmentManager.beginTransaction()
+                .replace(R.id.fragment_container, AddCategoryFragment(budgetId))
+                .addToBackStack(null)
+                .commit()
+        }
+
+        binding.btnAddCategories.setOnClickListener {
             parentFragmentManager.beginTransaction()
                 .replace(R.id.fragment_container, AddCategoryFragment(budgetId))
                 .addToBackStack(null)
